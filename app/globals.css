@@ -1,4 +1,4302 @@
-@import 'tailwindcss';@import 'tw-animate-css';@import 'shadcn/tailwind.css';
-:root{--r:#ff182b;color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}button,input{font:inherit}.shell{height:100vh;min-height:680px;display:grid;grid-template-rows:70px 3px 1fr 90px;background:radial-gradient(circle at 50% -20%,#3c0005,#080808 42%,#000 80%)}header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 3vw}.clock{font-size:2rem;font-weight:900;font-style:italic}.clock span{font-size:1rem;font-weight:400;font-style:normal;border-left:1px solid #777;margin-left:14px;padding-left:14px}.brand{border:0;background:none;color:#fff;display:flex;align-items:center;gap:12px}.brand>i,.store>div{font-size:2.7rem;font-weight:900;color:var(--r);text-shadow:0 0 18px red}.brand>b{font-size:2rem;font-style:italic;line-height:.8}.brand em{color:var(--r)}.brand small{display:block;font-size:1rem;font-weight:400;margin-top:8px}.status{display:flex;justify-content:flex-end;align-items:center;gap:14px;font-size:1.25rem}.status svg:last-child{color:#ffd600}.neonLine{background:linear-gradient(90deg,#333,red 28%,#fff 35%,red 43%,transparent 50%,red 57%,#fff 65%,red 72%,#333);box-shadow:0 0 14px red}.work{display:grid;grid-template-columns:145px 1fr;gap:18px;padding:18px 18px 12px;min-height:0}.work>aside{border:1px solid #555;border-radius:20px;background:linear-gradient(145deg,#171719,#030303);padding:7px;display:flex;flex-direction:column;justify-content:space-around}.work>aside button{min-height:70px;border:0;background:transparent;color:#fff;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}.work>aside svg{width:29px;height:29px}.work>aside .active,.selected,.drive .active{background:linear-gradient(145deg,#680006,#ff1728);box-shadow:0 0 18px red,inset 0 0 12px #ff7777;border:1px solid #ff6c78!important}.work>article{min-width:0;overflow:hidden;display:flex;flex-direction:column}.pageHead{height:70px;display:flex;justify-content:space-between;align-items:center}.pageHead h1{margin:0;font-size:2rem}.pageHead p{margin:2px 0;color:#ccc}.pageHead nav{display:flex;border:1px solid #555;border-radius:13px;overflow:hidden}.pageHead nav button{border:0;border-right:1px solid #444;background:linear-gradient(#222,#060606);color:#fff;padding:12px 22px}.card{border:1px solid #4a4a4f;border-radius:17px;background:linear-gradient(145deg,rgba(23,23,25,.96),rgba(3,3,4,.98));padding:13px;overflow:hidden}.card h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:1.15rem}.card h3 svg,.row svg{width:21px}.dashboard{display:grid;grid-template-columns:1.35fr 1.35fr .9fr;grid-template-rows:1.2fr .72fr .95fr;gap:13px;min-height:0;flex:1}.dashboard .quickApps{grid-column:1/-1;grid-row:2}.album{display:grid;grid-template-columns:175px 1fr;gap:16px}.art{height:175px;border-radius:13px;background:radial-gradient(circle at 65% 30%,#ff3b49,transparent 20%),linear-gradient(135deg,#f22,#210004 44%,#d10b20);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:inset 0 0 30px #000}.art i{font-size:.8rem;letter-spacing:4px}.album h2{font-size:1.5rem;margin:12px 0 4px}.album p{margin:0 0 20px}.progress{height:6px;background:#444;border-radius:8px}.progress span{display:block;width:43%;height:100%;background:var(--r);box-shadow:0 0 8px red}.album small{display:flex;justify-content:space-between;margin-top:6px}.controls{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.controls button{border:1px solid #ff4350;color:#fff;background:#8a0710;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;box-shadow:0 0 14px red}.mapCard{position:relative}.map{height:215px;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(25deg,transparent 48%,#153c55 50%,transparent 52%),repeating-linear-gradient(155deg,#071523 0 14px,#122536 15px 17px);isolation:isolate}.roads{position:absolute;inset:0;background:repeating-linear-gradient(78deg,transparent 0 42px,#22394a 44px 47px,transparent 49px 78px);z-index:-1}.routeLine{position:absolute;width:155px;height:105px;border-top:13px solid #16a7ff;border-right:13px solid #16a7ff;right:23%;top:34%;border-radius:0 28px 0 0;filter:drop-shadow(0 0 6px #087cff)}.turn{position:absolute;top:14px;left:14px;background:#08121eee;border:1px solid #6c7c89;border-radius:14px;padding:9px 16px;display:grid;grid-template-columns:38px 1fr;z-index:2}.turn svg{grid-row:1/3}.turn b{font-size:1.5rem}.turn span{font-size:.85rem}.pin{position:absolute;right:39%;bottom:43px;width:48px;height:48px;color:#fff;background:#087cff;border-radius:50%;padding:10px;filter:drop-shadow(0 0 9px #00aaff)}.dest{position:absolute;bottom:5px;left:17%;right:5%;background:#050a0ddd;padding:8px;text-align:center}.dest svg{width:16px;vertical-align:middle}.mapCard>button,.store>button{position:absolute;right:20px;bottom:17px;background:#a20711;color:#fff;border:1px solid #ff5360;border-radius:10px;padding:8px 14px;display:flex;align-items:center}.appGrid{display:flex;gap:11px;height:100%;align-items:center}.appGrid button{flex:1;min-width:68px;height:90px;border:1px solid #48484d;background:linear-gradient(#1c1c1f,#080809);color:#fff;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}.appGrid i{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-style:normal;box-shadow:0 0 14px currentColor}.radio>div:first-child{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px}.radio>div:first-child svg{width:52px;height:52px;color:var(--r)}.radio b{font-size:1.9rem}.radio small{font-size:.8rem}.radio>div:last-child{display:flex;gap:4px;justify-content:center}.radio button{background:#151518;border:1px solid #555;border-radius:8px;color:#fff;padding:7px}.radio .active{background:#b50916;border-color:#ff6070;box-shadow:0 0 12px red}.eq{display:flex;height:130px;justify-content:space-around}.eq>div{width:16px;height:100%;position:relative;background:linear-gradient(90deg,transparent 42%,#df0c1f 43% 57%,transparent 58%)}.eq i{position:absolute;bottom:24px;left:3px;width:10px;background:linear-gradient(#fff 0 7px,#ff2035 8px);border-radius:8px}.eq span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.65rem}.connect{display:grid;grid-template-columns:1fr 1fr;gap:7px}.connect button{color:#fff;background:#111;border:1px solid #444;border-radius:10px;display:grid;grid-template-columns:28px 1fr;text-align:left;padding:8px}.connect small{grid-column:2;color:#00e445}.mediaLayout{display:grid;grid-template-columns:1.35fr .78fr .9fr;grid-template-rows:1fr 135px 115px;gap:13px;height:100%}.mediaLayout .sources,.mediaLayout .library{grid-column:1/3}.mediaLayout .library{grid-row:3}.mediaLayout .sound{grid-row:1/4;grid-column:3}.sources button,.library button,.destRow button,.vehControls button{background:linear-gradient(#222,#080808);color:#fff;border:1px solid #555;border-radius:10px;padding:12px;margin:4px}.sources .chosen{border-color:#19dd62;box-shadow:0 0 10px #00c44b}.library{display:flex;flex-wrap:wrap}.library h3{width:100%}.library button{flex:1;display:flex;flex-direction:column;align-items:center}.sound>label,.settingsLayout label{display:flex;justify-content:space-between}.sound>input,.settingsLayout input{width:100%}.navLayout{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 105px;gap:13px;height:100%}.bigMap .map{height:100%}.routeOpt{width:100%;display:flex;gap:10px;align-items:center;color:#fff;background:#101012;border:0;border-bottom:1px solid #333;padding:15px}.routeOpt span{margin-left:auto}.routeOpt.picked{background:#651017;border:1px solid #ff2334}.destRow{grid-column:1/-1;display:flex;gap:8px}.destRow button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.appsLayout{display:grid;grid-template-columns:2.1fr .9fr;grid-template-rows:1fr 1.3fr;gap:13px;height:100%}.store{position:relative;text-align:center}.store>div{font-size:4rem}.store>button{left:20px;justify-content:center}.storage{height:12px;background:#555;border-radius:8px}.storage span{display:block;width:22%;height:100%;background:red;border-radius:8px}.phoneLayout{display:grid;grid-template-columns:.8fr 1.1fr 1fr;gap:13px;height:100%}.phoneLayout>div{display:flex;flex-direction:column;gap:13px}.dialer{display:flex;flex-direction:column}.number{height:62px;border:1px solid #777;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}.number button{background:none;border:0;color:#fff}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.keypad button{height:52px;background:linear-gradient(#242427,#0b0b0c);color:#fff;border:1px solid #555;border-radius:13px;font-size:1.4rem}.call{height:52px;background:linear-gradient(#0dbb28,#006f13);border:1px solid #2cff50;border-radius:13px;color:#fff;font-size:1.2rem;display:flex;gap:10px;align-items:center;justify-content:center}.row{width:100%;display:flex;align-items:center;gap:9px;min-height:40px;background:transparent;border:0;border-bottom:1px solid #333;color:#fff;text-align:left}.row>span{flex:1;display:flex;flex-direction:column}.row small{color:#aaa}.triple{display:flex;gap:6px}.triple button{flex:1;background:#111;color:#fff;border:1px solid #555;border-radius:10px;padding:13px 3px}.vehicleLayout{display:grid;grid-template-columns:1.3fr .85fr .85fr;grid-template-rows:1fr .8fr .55fr;gap:13px;height:100%}.heroCar{grid-column:1/3;display:flex!important;align-items:center;gap:25px}.heroCar h3{position:absolute}.carVisual{width:48%;height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse,red 0,transparent 65%)}.carVisual svg{width:145px;height:85px;filter:drop-shadow(0 0 8px red)}.green{color:#00e330!important;display:flex;align-items:center;gap:5px}.meter{display:grid;grid-template-columns:1fr auto;margin:8px}.meter i{grid-column:1/-1;height:7px;background:#333}.meter em{display:block;width:72%;height:100%;background:var(--r)}.consumption{font-size:2.7rem}.consumption small{font-size:1.1rem}.drive button{width:30%;padding:16px 3px;background:#111;border:1px solid #444;color:#fff;border-radius:10px;margin:1.5%}.vehControls{grid-column:1/3}.vehControls button{min-width:14%}.vehControls svg{display:block;margin:auto}.settingsLayout{display:grid;grid-template-columns:1fr 1fr 1.15fr;grid-template-rows:1fr 1fr;gap:13px;height:100%}.themePreview{height:65px;background:radial-gradient(circle,red,transparent 60%);display:grid;place-items:center;font-size:1.4rem;font-weight:900;font-style:italic}.themePreview b{color:red}.toggle{width:46px!important;height:25px!important;border-radius:20px;border:0;background:#555!important;padding:3px}.toggle span{display:block;width:19px;height:19px;background:#fff;border-radius:50%;transition:.2s}.toggle.on{background:red!important}.toggle.on span{transform:translateX(21px)}footer{border:1px solid #666;border-radius:44px 44px 0 0;background:linear-gradient(120deg,#090909,#171719,#030303);display:grid;grid-template-columns:1.3fr 1fr 1.1fr 70px;align-items:center;padding:8px 28px;box-shadow:0 -1px 12px #ff202050}.track{display:flex;gap:11px;align-items:center}.track span{display:flex;flex-direction:column}.miniArt{width:58px;height:58px;background:linear-gradient(135deg,#e11,#111);display:grid;place-items:center;color:red;font-size:2rem;font-weight:900}.transport{display:flex;justify-content:space-around}.transport button,footer>button{background:transparent;border:0;color:#fff}.transport .play{width:62px;height:62px;border:1px solid red;border-radius:50%;display:grid;place-items:center;background:#a5000d;box-shadow:0 0 17px red}footer label{display:flex;align-items:center;gap:10px}input[type=range]{accent-color:var(--r)}footer input{flex:1}.toast{position:fixed;right:25px;bottom:105px;background:#18181a;border:1px solid #ff4655;border-radius:12px;padding:13px 19px;box-shadow:0 0 20px red;display:flex;gap:9px;z-index:10}
-@media(max-width:1000px){.work{grid-template-columns:90px 1fr;padding:10px}.work>aside button{min-height:58px;font-size:.72rem}.pageHead nav{display:none}.dashboard,.mediaLayout{grid-template-columns:1fr 1fr}.dashboard>:nth-child(n+5),.mediaLayout>:nth-child(n+4){display:none}.phoneLayout{grid-template-columns:1fr 1fr}.phoneLayout>div:last-child{display:none}.settingsLayout,.vehicleLayout{grid-template-columns:1fr 1fr}.settingsLayout>:nth-child(n+5),.vehicleLayout>:nth-child(n+5){display:none}.album{grid-template-columns:125px 1fr}.art{height:125px}.status span,.status b{display:none}}
-@media(max-width:720px){html,body{overflow:auto}.shell{height:auto;min-height:100vh;grid-template-rows:60px 2px auto 78px}.shell>header{grid-template-columns:1fr auto}.status{display:none}.clock{font-size:1.4rem}.clock span{display:none}.work{display:block;padding:8px}.work>aside{position:fixed;bottom:0;left:0;right:0;height:62px;z-index:20;flex-direction:row;border-radius:14px 14px 0 0}.work>aside button{flex:1;min-height:48px}.work>aside button span{display:none}.work>article{overflow:visible;padding-bottom:135px}.pageHead{height:80px}.dashboard,.mediaLayout,.navLayout,.appsLayout,.phoneLayout,.vehicleLayout,.settingsLayout{display:flex;flex-direction:column;height:auto}.dashboard>.card,.mediaLayout>.card{min-height:230px}.dashboard>:nth-child(n),.mediaLayout>:nth-child(n),.settingsLayout>:nth-child(n),.vehicleLayout>:nth-child(n){display:block}.appGrid{overflow-x:auto}.appGrid button{min-width:90px}.album{grid-template-columns:105px 1fr}.art{height:105px}.map{height:250px}.phoneLayout>div:last-child{display:flex}.heroCar{display:block!important}.destRow{overflow-x:auto;min-height:95px}.destRow button{min-width:105px}footer{position:fixed;bottom:62px;left:0;right:0;height:66px;z-index:19;border-radius:20px 20px 0 0;grid-template-columns:1fr auto}.transport{gap:7px}.transport .play{width:47px;height:47px}footer label,footer>button{display:none}.miniArt{width:43px;height:43px}}
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+:root {
+  --r: #ff182b;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+button,
+input {
+  font: inherit;
+}
+.shell {
+  height: 100vh;
+  min-height: 680px;
+  display: grid;
+  grid-template-rows: 70px 3px 1fr 90px;
+  background: radial-gradient(
+    circle at 50% -20%,
+    #3c0005,
+    #080808 42%,
+    #000 80%
+  );
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 3vw;
+}
+.clock {
+  font-size: 2rem;
+  font-weight: 900;
+  font-style: italic;
+}
+.clock span {
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  border-left: 1px solid #777;
+  margin-left: 14px;
+  padding-left: 14px;
+}
+.brand {
+  border: 0;
+  background: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand > i,
+.store > div {
+  font-size: 2.7rem;
+  font-weight: 900;
+  color: var(--r);
+  text-shadow: 0 0 18px red;
+}
+.brand > b {
+  font-size: 2rem;
+  font-style: italic;
+  line-height: 0.8;
+}
+.brand em {
+  color: var(--r);
+}
+.brand small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 8px;
+}
+.status {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.25rem;
+}
+.status svg:last-child {
+  color: #ffd600;
+}
+.neonLine {
+  background: linear-gradient(
+    90deg,
+    #333,
+    red 28%,
+    #fff 35%,
+    red 43%,
+    transparent 50%,
+    red 57%,
+    #fff 65%,
+    red 72%,
+    #333
+  );
+  box-shadow: 0 0 14px red;
+}
+.work {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 18px;
+  padding: 18px 18px 12px;
+  min-height: 0;
+}
+.work > aside {
+  border: 1px solid #555;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #171719, #030303);
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.work > aside button {
+  min-height: 70px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.work > aside svg {
+  width: 29px;
+  height: 29px;
+}
+.work > aside .active,
+.selected,
+.drive .active {
+  background: linear-gradient(145deg, #680006, #ff1728);
+  box-shadow:
+    0 0 18px red,
+    inset 0 0 12px #ff7777;
+  border: 1px solid #ff6c78 !important;
+}
+.work > article {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pageHead {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pageHead h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+.pageHead p {
+  margin: 2px 0;
+  color: #ccc;
+}
+.pageHead nav {
+  display: flex;
+  border: 1px solid #555;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.pageHead nav button {
+  border: 0;
+  border-right: 1px solid #444;
+  background: linear-gradient(#222, #060606);
+  color: #fff;
+  padding: 12px 22px;
+}
+.card {
+  border: 1px solid #4a4a4f;
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(23, 23, 25, 0.96),
+    rgba(3, 3, 4, 0.98)
+  );
+  padding: 13px;
+  overflow: hidden;
+}
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+.card h3 svg,
+.row svg {
+  width: 21px;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.35fr 1.35fr 0.9fr;
+  grid-template-rows: 1.2fr 0.72fr 0.95fr;
+  gap: 13px;
+  min-height: 0;
+  flex: 1;
+}
+.dashboard .quickApps {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.album {
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 16px;
+}
+.art {
+  height: 175px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 65% 30%, #ff3b49, transparent 20%),
+    linear-gradient(135deg, #f22, #210004 44%, #d10b20);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 30px #000;
+}
+.art i {
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+}
+.album h2 {
+  font-size: 1.5rem;
+  margin: 12px 0 4px;
+}
+.album p {
+  margin: 0 0 20px;
+}
+.progress {
+  height: 6px;
+  background: #444;
+  border-radius: 8px;
+}
+.progress span {
+  display: block;
+  width: 43%;
+  height: 100%;
+  background: var(--r);
+  box-shadow: 0 0 8px red;
+}
+.album small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+.controls button {
+  border: 1px solid #ff4350;
+  color: #fff;
+  background: #8a0710;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 14px red;
+}
+.mapCard {
+  position: relative;
+}
+.map {
+  height: 215px;
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(25deg, transparent 48%, #153c55 50%, transparent 52%),
+    repeating-linear-gradient(155deg, #071523 0 14px, #122536 15px 17px);
+  isolation: isolate;
+}
+.roads {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    78deg,
+    transparent 0 42px,
+    #22394a 44px 47px,
+    transparent 49px 78px
+  );
+  z-index: -1;
+}
+.routeLine {
+  position: absolute;
+  width: 155px;
+  height: 105px;
+  border-top: 13px solid #16a7ff;
+  border-right: 13px solid #16a7ff;
+  right: 23%;
+  top: 34%;
+  border-radius: 0 28px 0 0;
+  filter: drop-shadow(0 0 6px #087cff);
+}
+.turn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #08121eee;
+  border: 1px solid #6c7c89;
+  border-radius: 14px;
+  padding: 9px 16px;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  z-index: 2;
+}
+.turn svg {
+  grid-row: 1/3;
+}
+.turn b {
+  font-size: 1.5rem;
+}
+.turn span {
+  font-size: 0.85rem;
+}
+.pin {
+  position: absolute;
+  right: 39%;
+  bottom: 43px;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: #087cff;
+  border-radius: 50%;
+  padding: 10px;
+  filter: drop-shadow(0 0 9px #00aaff);
+}
+.dest {
+  position: absolute;
+  bottom: 5px;
+  left: 17%;
+  right: 5%;
+  background: #050a0ddd;
+  padding: 8px;
+  text-align: center;
+}
+.dest svg {
+  width: 16px;
+  vertical-align: middle;
+}
+.mapCard > button,
+.store > button {
+  position: absolute;
+  right: 20px;
+  bottom: 17px;
+  background: #a20711;
+  color: #fff;
+  border: 1px solid #ff5360;
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+}
+.appGrid {
+  display: flex;
+  gap: 11px;
+  height: 100%;
+  align-items: center;
+}
+.appGrid button {
+  flex: 1;
+  min-width: 68px;
+  height: 90px;
+  border: 1px solid #48484d;
+  background: linear-gradient(#1c1c1f, #080809);
+  color: #fff;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.appGrid i {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-style: normal;
+  box-shadow: 0 0 14px currentColor;
+}
+.radio > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 10px;
+}
+.radio > div:first-child svg {
+  width: 52px;
+  height: 52px;
+  color: var(--r);
+}
+.radio b {
+  font-size: 1.9rem;
+}
+.radio small {
+  font-size: 0.8rem;
+}
+.radio > div:last-child {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.radio button {
+  background: #151518;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: #fff;
+  padding: 7px;
+}
+.radio .active {
+  background: #b50916;
+  border-color: #ff6070;
+  box-shadow: 0 0 12px red;
+}
+.eq {
+  display: flex;
+  height: 130px;
+  justify-content: space-around;
+}
+.eq > div {
+  width: 16px;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    transparent 42%,
+    #df0c1f 43% 57%,
+    transparent 58%
+  );
+}
+.eq i {
+  position: absolute;
+  bottom: 24px;
+  left: 3px;
+  width: 10px;
+  background: linear-gradient(#fff 0 7px, #ff2035 8px);
+  border-radius: 8px;
+}
+.eq span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+}
+.connect {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.connect button {
+  color: #fff;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  text-align: left;
+  padding: 8px;
+}
+.connect small {
+  grid-column: 2;
+  color: #00e445;
+}
+.mediaLayout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.78fr 0.9fr;
+  grid-template-rows: 1fr 135px 115px;
+  gap: 13px;
+  height: 100%;
+}
+.mediaLayout .sources,
+.mediaLayout .library {
+  grid-column: 1/3;
+}
+.mediaLayout .library {
+  grid-row: 3;
+}
+.mediaLayout .sound {
+  grid-row: 1/4;
+  grid-column: 3;
+}
+.sources button,
+.library button,
+.destRow button,
+.vehControls button {
+  background: linear-gradient(#222, #080808);
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 4px;
+}
+.sources .chosen {
+  border-color: #19dd62;
+  box-shadow: 0 0 10px #00c44b;
+}
+.library {
+  display: flex;
+  flex-wrap: wrap;
+}
+.library h3 {
+  width: 100%;
+}
+.library button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sound > label,
+.settingsLayout label {
+  display: flex;
+  justify-content: space-between;
+}
+.sound > input,
+.settingsLayout input {
+  width: 100%;
+}
+.navLayout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 105px;
+  gap: 13px;
+  height: 100%;
+}
+.bigMap .map {
+  height: 100%;
+}
+.routeOpt {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #fff;
+  background: #101012;
+  border: 0;
+  border-bottom: 1px solid #333;
+  padding: 15px;
+}
+.routeOpt span {
+  margin-left: auto;
+}
+.routeOpt.picked {
+  background: #651017;
+  border: 1px solid #ff2334;
+}
+.destRow {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 8px;
+}
+.destRow button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.appsLayout {
+  display: grid;
+  grid-template-columns: 2.1fr 0.9fr;
+  grid-template-rows: 1fr 1.3fr;
+  gap: 13px;
+  height: 100%;
+}
+.store {
+  position: relative;
+  text-align: center;
+}
+.store > div {
+  font-size: 4rem;
+}
+.store > button {
+  left: 20px;
+  justify-content: center;
+}
+.storage {
+  height: 12px;
+  background: #555;
+  border-radius: 8px;
+}
+.storage span {
+  display: block;
+  width: 22%;
+  height: 100%;
+  background: red;
+  border-radius: 8px;
+}
+.phoneLayout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.1fr 1fr;
+  gap: 13px;
+  height: 100%;
+}
+.phoneLayout > div {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.dialer {
+  display: flex;
+  flex-direction: column;
+}
+.number {
+  height: 62px;
+  border: 1px solid #777;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+.number button {
+  background: none;
+  border: 0;
+  color: #fff;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.keypad button {
+  height: 52px;
+  background: linear-gradient(#242427, #0b0b0c);
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 13px;
+  font-size: 1.4rem;
+}
+.call {
+  height: 52px;
+  background: linear-gradient(#0dbb28, #006f13);
+  border: 1px solid #2cff50;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #333;
+  color: #fff;
+  text-align: left;
+}
+.row > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.row small {
+  color: #aaa;
+}
+.triple {
+  display: flex;
+  gap: 6px;
+}
+.triple button {
+  flex: 1;
+  background: #111;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 13px 3px;
+}
+.vehicleLayout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr 0.85fr;
+  grid-template-rows: 1fr 0.8fr 0.55fr;
+  gap: 13px;
+  height: 100%;
+}
+.heroCar {
+  grid-column: 1/3;
+  display: flex !important;
+  align-items: center;
+  gap: 25px;
+}
+.heroCar h3 {
+  position: absolute;
+}
+.carVisual {
+  width: 48%;
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse, red 0, transparent 65%);
+}
+.carVisual svg {
+  width: 145px;
+  height: 85px;
+  filter: drop-shadow(0 0 8px red);
+}
+.green {
+  color: #00e330 !important;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 8px;
+}
+.meter i {
+  grid-column: 1/-1;
+  height: 7px;
+  background: #333;
+}
+.meter em {
+  display: block;
+  width: 72%;
+  height: 100%;
+  background: var(--r);
+}
+.consumption {
+  font-size: 2.7rem;
+}
+.consumption small {
+  font-size: 1.1rem;
+}
+.drive button {
+  width: 30%;
+  padding: 16px 3px;
+  background: #111;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 10px;
+  margin: 1.5%;
+}
+.vehControls {
+  grid-column: 1/3;
+}
+.vehControls button {
+  min-width: 14%;
+}
+.vehControls svg {
+  display: block;
+  margin: auto;
+}
+.settingsLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 13px;
+  height: 100%;
+}
+.themePreview {
+  height: 65px;
+  background: radial-gradient(circle, red, transparent 60%);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+  font-style: italic;
+}
+.themePreview b {
+  color: red;
+}
+.toggle {
+  width: 46px !important;
+  height: 25px !important;
+  border-radius: 20px;
+  border: 0;
+  background: #555 !important;
+  padding: 3px;
+}
+.toggle span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.toggle.on {
+  background: red !important;
+}
+.toggle.on span {
+  transform: translateX(21px);
+}
+footer {
+  border: 1px solid #666;
+  border-radius: 44px 44px 0 0;
+  background: linear-gradient(120deg, #090909, #171719, #030303);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.1fr 70px;
+  align-items: center;
+  padding: 8px 28px;
+  box-shadow: 0 -1px 12px #ff202050;
+}
+.track {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.track span {
+  display: flex;
+  flex-direction: column;
+}
+.miniArt {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #e11, #111);
+  display: grid;
+  place-items: center;
+  color: red;
+  font-size: 2rem;
+  font-weight: 900;
+}
+.transport {
+  display: flex;
+  justify-content: space-around;
+}
+.transport button,
+footer > button {
+  background: transparent;
+  border: 0;
+  color: #fff;
+}
+.transport .play {
+  width: 62px;
+  height: 62px;
+  border: 1px solid red;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #a5000d;
+  box-shadow: 0 0 17px red;
+}
+footer label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+input[type='range'] {
+  accent-color: var(--r);
+}
+footer input {
+  flex: 1;
+}
+.toast {
+  position: fixed;
+  right: 25px;
+  bottom: 105px;
+  background: #18181a;
+  border: 1px solid #ff4655;
+  border-radius: 12px;
+  padding: 13px 19px;
+  box-shadow: 0 0 20px red;
+  display: flex;
+  gap: 9px;
+  z-index: 10;
+}
+@media (max-width: 1000px) {
+  .work {
+    grid-template-columns: 90px 1fr;
+    padding: 10px;
+  }
+  .work > aside button {
+    min-height: 58px;
+    font-size: 0.72rem;
+  }
+  .pageHead nav {
+    display: none;
+  }
+  .dashboard,
+  .mediaLayout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashboard > :nth-child(n + 5),
+  .mediaLayout > :nth-child(n + 4) {
+    display: none;
+  }
+  .phoneLayout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .phoneLayout > div:last-child {
+    display: none;
+  }
+  .settingsLayout,
+  .vehicleLayout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .settingsLayout > :nth-child(n + 5),
+  .vehicleLayout > :nth-child(n + 5) {
+    display: none;
+  }
+  .album {
+    grid-template-columns: 125px 1fr;
+  }
+  .art {
+    height: 125px;
+  }
+  .status span,
+  .status b {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  html,
+  body {
+    overflow: auto;
+  }
+  .shell {
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: 60px 2px auto 78px;
+  }
+  .shell > header {
+    grid-template-columns: 1fr auto;
+  }
+  .status {
+    display: none;
+  }
+  .clock {
+    font-size: 1.4rem;
+  }
+  .clock span {
+    display: none;
+  }
+  .work {
+    display: block;
+    padding: 8px;
+  }
+  .work > aside {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    z-index: 20;
+    flex-direction: row;
+    border-radius: 14px 14px 0 0;
+  }
+  .work > aside button {
+    flex: 1;
+    min-height: 48px;
+  }
+  .work > aside button span {
+    display: none;
+  }
+  .work > article {
+    overflow: visible;
+    padding-bottom: 135px;
+  }
+  .pageHead {
+    height: 80px;
+  }
+  .dashboard,
+  .mediaLayout,
+  .navLayout,
+  .appsLayout,
+  .phoneLayout,
+  .vehicleLayout,
+  .settingsLayout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .dashboard > .card,
+  .mediaLayout > .card {
+    min-height: 230px;
+  }
+  .dashboard > :nth-child(n),
+  .mediaLayout > :nth-child(n),
+  .settingsLayout > :nth-child(n),
+  .vehicleLayout > :nth-child(n) {
+    display: block;
+  }
+  .appGrid {
+    overflow-x: auto;
+  }
+  .appGrid button {
+    min-width: 90px;
+  }
+  .album {
+    grid-template-columns: 105px 1fr;
+  }
+  .art {
+    height: 105px;
+  }
+  .map {
+    height: 250px;
+  }
+  .phoneLayout > div:last-child {
+    display: flex;
+  }
+  .heroCar {
+    display: block !important;
+  }
+  .destRow {
+    overflow-x: auto;
+    min-height: 95px;
+  }
+  .destRow button {
+    min-width: 105px;
+  }
+  footer {
+    position: fixed;
+    bottom: 62px;
+    left: 0;
+    right: 0;
+    height: 66px;
+    z-index: 19;
+    border-radius: 20px 20px 0 0;
+    grid-template-columns: 1fr auto;
+  }
+  .transport {
+    gap: 7px;
+  }
+  .transport .play {
+    width: 47px;
+    height: 47px;
+  }
+  footer label,
+  footer > button {
+    display: none;
+  }
+  .miniArt {
+    width: 43px;
+    height: 43px;
+  }
+}
+
+/* Tela inicial: composição fiel à referência 16:9. */
+@media (min-width: 1001px) {
+  .shell {
+    grid-template-rows: 72px 2px minmax(0, 1fr) 116px;
+  }
+  .homeWork {
+    grid-template-columns: 164px minmax(0, 1fr);
+    gap: 19px;
+    padding: 27px 14px 12px;
+  }
+  .homeWork > aside {
+    border-radius: 22px;
+    padding: 0;
+  }
+  .homeWork > aside button {
+    min-height: 86px;
+    font-size: 1.02rem;
+    border-radius: 20px;
+  }
+  .homeWork > aside svg {
+    width: 34px;
+    height: 34px;
+  }
+  .homeWork > article {
+    height: 100%;
+  }
+  .homeWork .dashboard {
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: minmax(260px, 1.64fr) minmax(128px, 0.76fr) minmax(
+        178px,
+        1.08fr
+      );
+    gap: 14px;
+  }
+  .homeWork .dashboard > .card:nth-child(1) {
+    grid-column: 1/4;
+    grid-row: 1;
+  }
+  .homeWork .dashboard > .card:nth-child(2) {
+    grid-column: 4/7;
+    grid-row: 1;
+  }
+  .homeWork .dashboard > .card:nth-child(3) {
+    grid-column: 1/7;
+    grid-row: 2;
+  }
+  .homeWork .dashboard > .card:nth-child(4) {
+    grid-column: 1/3;
+    grid-row: 3;
+  }
+  .homeWork .dashboard > .card:nth-child(5) {
+    grid-column: 3/5;
+    grid-row: 3;
+  }
+  .homeWork .dashboard > .card:nth-child(6) {
+    grid-column: 5/7;
+    grid-row: 3;
+  }
+  .homeWork .card {
+    border-radius: 18px;
+    padding: 15px 18px;
+  }
+  .homeWork .card > h3:empty {
+    display: none;
+  }
+  .homeWork .mapCard {
+    padding: 0;
+  }
+  .homeWork .mapCard .map {
+    height: 100%;
+    border-radius: 18px;
+  }
+  .homeWork .quickApps {
+    height: auto !important;
+    padding: 11px 30px;
+    border-color: #d91b28;
+    box-shadow: inset 0 0 16px #290005;
+  }
+  .homeWork .quickApps .appGrid {
+    gap: 14px;
+  }
+  .homeWork .quickApps .appGrid button {
+    height: 100%;
+    min-height: 100px;
+  }
+  .homeWork .now .album {
+    grid-template-columns: minmax(155px, 31%) 1fr;
+    height: calc(100% - 32px);
+    align-items: center;
+  }
+  .homeWork .now .art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+  }
+  .homeWork .connect {
+    height: calc(100% - 30px);
+    grid-template-rows: 1fr 1fr;
+  }
+  .homeWork .connect button {
+    align-content: center;
+    font-size: 1rem;
+  }
+  .homeWork .eq {
+    height: calc(100% - 30px);
+  }
+  .homeWork .radio {
+    height: calc(100% - 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  footer {
+    border-radius: 58px 58px 0 0;
+    padding: 12px 34px;
+    grid-template-columns: 1.35fr 0.9fr 1.1fr 72px;
+  }
+  .miniArt {
+    width: 72px;
+    height: 72px;
+  }
+  .track b {
+    font-size: 1.22rem;
+  }
+  .track small {
+    font-size: 1rem;
+  }
+  .transport .play {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Cabeçalho VORAX OS */
+.shell > header {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #030303 0%,
+    #0b0203 36%,
+    #160003 50%,
+    #0b0203 64%,
+    #030303 100%
+  );
+  z-index: 3;
+}
+.brand {
+  min-width: 390px;
+  justify-content: center;
+  gap: 14px;
+  padding: 0;
+}
+.brand > b {
+  font-family: Arial, sans-serif;
+  font-size: 2.08rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  transform: skew(-9deg);
+  white-space: nowrap;
+}
+.brand em {
+  font-style: italic;
+}
+.brand small {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+  transform: skew(9deg);
+  margin-top: 9px;
+}
+.voraxMark {
+  position: relative;
+  width: 54px;
+  height: 38px;
+  display: block;
+  filter: drop-shadow(0 0 9px #ff001d);
+}
+.voraxMark span {
+  position: absolute;
+  top: 3px;
+  width: 30px;
+  height: 32px;
+  background: linear-gradient(180deg, #ff263a, #ce0016);
+  clip-path: polygon(0 0, 100% 17%, 34% 100%);
+}
+.voraxMark span:first-child {
+  left: 0;
+}
+.voraxMark span:last-child {
+  right: 0;
+  transform: scaleX(-1);
+}
+.clock {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-size: 2.1rem;
+  letter-spacing: -1px;
+}
+.clock span {
+  font-size: 1.12rem;
+  letter-spacing: 0;
+  margin-left: 18px;
+  padding-left: 19px;
+}
+.status {
+  gap: 16px;
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-size: 1.35rem;
+}
+.status svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.4;
+}
+.status svg:last-child {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 4px #ffbd00);
+}
+.neonLine {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #545454 0 25%,
+    #ff1930 32% 43%,
+    transparent 47% 53%,
+    #ff1930 57% 68%,
+    #545454 75% 100%
+  );
+  box-shadow: 0 0 8px #ff001d;
+  z-index: 4;
+}
+.neonLine i {
+  position: absolute;
+  top: -10px;
+  width: 150px;
+  height: 20px;
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 -2px 12px #ff001d,
+    inset 0 5px 10px #ff001d;
+  filter: drop-shadow(0 0 4px red);
+}
+.neonLine i:first-child {
+  left: 29%;
+  transform: rotate(7deg);
+}
+.neonLine i:last-child {
+  right: 29%;
+  transform: rotate(-7deg);
+}
+@media (max-width: 1000px) {
+  .brand {
+    min-width: auto;
+  }
+  .brand > b {
+    font-size: 1.7rem;
+  }
+  .voraxMark {
+    width: 42px;
+    height: 32px;
+  }
+  .voraxMark span {
+    width: 24px;
+    height: 27px;
+  }
+  .neonLine i {
+    width: 110px;
+  }
+  .neonLine i:first-child {
+    left: 26%;
+  }
+  .neonLine i:last-child {
+    right: 26%;
+  }
+}
+
+/* Menu lateral da central */
+@media (min-width: 1001px) {
+  .homeWork > aside {
+    position: relative;
+    background: linear-gradient(100deg, #070707 0%, #121214 47%, #050505 100%);
+    border: 1px solid #737378;
+    box-shadow:
+      inset 0 0 18px #000,
+      0 0 1px #fff;
+  }
+  .homeWork > aside button {
+    position: relative;
+    width: 100%;
+    color: #f5f5f5;
+    gap: 7px;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 1.04rem;
+    line-height: 1;
+    transition:
+      background 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .homeWork > aside button svg {
+    stroke-width: 2.15;
+  }
+  .homeWork > aside button.active {
+    width: calc(100% + 2px);
+    margin-left: -1px;
+    background: radial-gradient(
+      circle at 50% 40%,
+      #dc1a2b 0%,
+      #970610 43%,
+      #300002 100%
+    );
+    border-color: #ff3544 !important;
+    box-shadow:
+      0 0 22px #f00017,
+      inset 0 0 20px #ff4050;
+  }
+  .homeWork > aside button.active:after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 20px;
+    background: linear-gradient(
+      100deg,
+      transparent 8%,
+      rgba(255, 255, 255, 0.45) 48%,
+      transparent 82%
+    );
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .homeWork > aside button.active svg {
+    filter: drop-shadow(0 0 5px #fff);
+  }
+}
+
+/* Player Spotify da tela inicial */
+.now {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, #0b0b0c 0%, #0b0708 54%, #170003 100%);
+}
+.spotifyHead {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+  z-index: 3;
+  font-size: 1.12rem;
+}
+.spotifyLogo {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #1ed760;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 0 12px rgba(30, 215, 96, 0.25);
+}
+.spotifyLogo i {
+  display: block;
+  width: 18px;
+  height: 5px;
+  border-top: 2px solid #05190c;
+  border-radius: 50%;
+  transform: rotate(6deg);
+}
+.spotifyLogo i:nth-child(2) {
+  width: 15px;
+}
+.spotifyLogo i:nth-child(3) {
+  width: 12px;
+}
+.musicWave {
+  position: absolute;
+  z-index: -1;
+  right: -4%;
+  top: 22%;
+  width: 62%;
+  height: 55%;
+  opacity: 0.72;
+  background:
+    radial-gradient(
+      ellipse at 30% 50%,
+      rgba(168, 0, 22, 0.58),
+      transparent 42%
+    ),
+    linear-gradient(
+      160deg,
+      transparent 0 35%,
+      rgba(255, 18, 43, 0.55) 36%,
+      rgba(116, 0, 15, 0.16) 42%,
+      transparent 48%
+    ),
+    linear-gradient(
+      12deg,
+      transparent 0 44%,
+      rgba(229, 7, 34, 0.42) 45%,
+      transparent 53%
+    );
+  filter: drop-shadow(0 0 14px rgba(255, 0, 28, 0.35));
+}
+.favorite {
+  position: absolute;
+  z-index: 4;
+  right: 25px;
+  top: 76px;
+  border: 0;
+  background: transparent;
+  color: #ff3147;
+  padding: 0;
+}
+.favorite svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 2.1;
+  filter: drop-shadow(0 0 5px #7c0011);
+}
+.now .album {
+  position: relative;
+  z-index: 2;
+}
+.now .art {
+  background: radial-gradient(circle at 45% 35%, #db263a, #350006 58%, #090001);
+  border: 1px solid #ff2034;
+  box-shadow:
+    inset 0 0 20px #000,
+    0 0 9px rgba(255, 0, 30, 0.22);
+}
+.songInfo {
+  min-width: 0;
+}
+.songInfo h2 {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-weight: 700;
+}
+.songInfo p {
+  font-size: 1.05rem;
+}
+.songInfo .progress {
+  height: 6px;
+}
+.songInfo .progress span {
+  position: relative;
+}
+.songInfo .progress span:after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px #ff1c32;
+}
+.songInfo .controls > svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.4;
+}
+@media (min-width: 1001px) {
+  .homeWork .now {
+    padding: 15px 30px 14px 30px;
+  }
+  .homeWork .now .album {
+    grid-template-columns: minmax(155px, 31%) 1fr;
+    gap: 20px;
+  }
+  .homeWork .now .art {
+    background-size: 1672px 941px;
+    background-position: -232px -181px;
+  }
+  .homeWork .now .songInfo {
+    padding-right: 4px;
+  }
+  .homeWork .now .songInfo h2 {
+    margin-top: 2px;
+    font-size: 1.72rem;
+  }
+  .homeWork .now .songInfo p {
+    margin-bottom: 18px;
+  }
+  .homeWork .now .controls {
+    margin-top: 14px;
+  }
+  .homeWork .now .controls button {
+    width: 54px;
+    height: 54px;
+  }
+  .spotifyHead {
+    font-size: 1.3rem;
+  }
+  .spotifyLogo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Canvas automotivo 1672x941: nunca distorce, apenas escala proporcionalmente. */
+.cockpitStage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+.cockpitStage > .shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1672px;
+  height: 941px;
+  min-height: 0;
+  transform-origin: center center;
+}
+
+.toast {
+  z-index: 70;
+}
+
+.spotifyLiveLayer {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+.spotifyDisconnectedPanel {
+  position: absolute;
+  z-index: 9;
+  left: 194px;
+  top: 105px;
+  width: 721px;
+  height: 316px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 52, 70, 0.65);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(105, 0, 10, 0.54), transparent 42%),
+    linear-gradient(145deg, rgba(12, 12, 12, 0.99), rgba(18, 2, 4, 0.99));
+  box-shadow:
+    inset 0 0 42px rgba(255, 0, 28, 0.12),
+    0 0 20px rgba(255, 0, 28, 0.2);
+  color: #fff;
+  text-align: center;
+}
+.spotifyDisconnectedPanel::before,
+.spotifyDisconnectedPanel::after {
+  content: '';
+  position: absolute;
+  width: 390px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff1c34, transparent);
+  box-shadow: 0 0 18px #f00;
+  transform: rotate(-12deg);
+}
+.spotifyDisconnectedPanel::before {
+  left: -60px;
+  bottom: 55px;
+}
+.spotifyDisconnectedPanel::after {
+  right: -70px;
+  top: 64px;
+}
+.spotifyDisconnectedBrand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 29px;
+}
+.spotifyDisconnectedIcon {
+  position: relative;
+  display: block;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: #1ed760;
+  box-shadow: 0 0 20px rgba(30, 215, 96, 0.28);
+}
+.spotifyDisconnectedIcon i {
+  position: absolute;
+  left: 10px;
+  width: 29px;
+  height: 11px;
+  border-top: 3px solid #07150c;
+  border-radius: 50%;
+  transform: rotate(6deg);
+}
+.spotifyDisconnectedIcon i:nth-child(1) {
+  top: 14px;
+}
+.spotifyDisconnectedIcon i:nth-child(2) {
+  top: 21px;
+  width: 25px;
+}
+.spotifyDisconnectedIcon i:nth-child(3) {
+  top: 28px;
+  width: 21px;
+}
+.spotifyDisconnectedPanel h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 6px;
+  font-size: 25px;
+}
+.spotifyDisconnectedPanel p {
+  position: relative;
+  z-index: 1;
+  width: 470px;
+  margin: 0 0 20px;
+  color: #c9c9c9;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.spotifyDisconnectedPanel p.spotifyAuthError {
+  color: #ff9aa5;
+  font-weight: 700;
+}
+.spotifyConnectButton {
+  position: relative;
+  z-index: 2;
+  width: 216px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #ff4050;
+  border-radius: 25px;
+  background: linear-gradient(180deg, #d71324, #650008);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 0 22px rgba(255, 0, 30, 0.7);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.spotifyConnectButton svg {
+  width: 21px;
+}
+.spotifyConnectButton:active {
+  transform: scale(0.95);
+  filter: brightness(1.2);
+}
+.spotifyDisconnectedFooter {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 817px;
+  width: 868px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  padding-left: 77px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 48px 0 0 0;
+  background:
+    linear-gradient(120deg, rgba(11, 11, 11, 0.99) 68%, transparent 69%),
+    #050505;
+  color: #8d8d8d;
+  font-size: 19px;
+  pointer-events: none;
+}
+.spotifyLiveCover {
+  position: absolute;
+  left: 230px;
+  top: 180px;
+  width: 202px;
+  height: 195px;
+  object-fit: cover;
+  border-radius: 13px;
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.42);
+}
+.spotifyLiveInfo {
+  position: absolute;
+  left: 446px;
+  top: 184px;
+  width: 360px;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(18, 5, 7, 0.98) 76%, transparent);
+  text-shadow: 0 2px 4px #000;
+}
+.spotifyLiveInfo b {
+  overflow: hidden;
+  color: #fff;
+  font-size: 27px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyLiveInfo span {
+  overflow: hidden;
+  color: #eee;
+  font-size: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyLiveProgress {
+  position: absolute;
+  z-index: 9;
+  left: 451px;
+  top: 264px;
+  width: 433px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0708;
+  box-shadow: 0 0 0 4px #0b0708;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+}
+.spotifyLiveProgress::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    #ff182b var(--spotify-progress),
+    #3c3c3c var(--spotify-progress)
+  );
+  box-shadow: 0 0 10px rgba(255, 0, 30, 0.45);
+}
+.spotifyLiveProgress::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  margin-top: -5px;
+  appearance: none;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff182b;
+  box-shadow: 0 0 12px #f00;
+}
+.spotifyLiveProgress::-moz-range-track {
+  height: 7px;
+  border-radius: 5px;
+  background: #3c3c3c;
+}
+.spotifyLiveProgress::-moz-range-progress {
+  height: 7px;
+  border-radius: 5px;
+  background: #ff182b;
+}
+.spotifyLiveProgress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff182b;
+}
+.spotifyLiveElapsed,
+.spotifyLiveDuration {
+  position: absolute;
+  z-index: 10;
+  top: 288px;
+  border-radius: 4px;
+  background: #0b0708;
+  box-shadow: 0 0 0 5px #0b0708;
+  color: #fff;
+  font-size: 18px;
+  text-shadow: 0 2px 3px #000;
+}
+.spotifyLiveElapsed {
+  left: 451px;
+}
+.spotifyLiveDuration {
+  right: 788px;
+}
+.exactZone.spotifyControl {
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #070707;
+  pointer-events: auto;
+}
+.exactZone.spotifyControl svg {
+  width: 31px;
+  height: 31px;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 5px #000);
+}
+.exactZone.spotifyControl.controlActive {
+  color: #ff2639;
+  text-shadow: 0 0 12px #f00;
+}
+.exactZone.mainPlayControl {
+  border: 1px solid #ff4050;
+  background: #560008;
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.85);
+}
+.exactZone.mainPlayControl svg {
+  width: 37px;
+  height: 37px;
+}
+.spotifyConnectionState {
+  position: absolute;
+  z-index: 12;
+  left: 488px;
+  top: 388px;
+  max-width: 370px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.88);
+  color: #ddd;
+  font-size: 14px;
+}
+.spotifyFooterCover {
+  position: absolute;
+  left: 77px;
+  top: 835px;
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.spotifyFooterInfo {
+  position: absolute;
+  left: 174px;
+  top: 841px;
+  width: 245px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #090909 82%, transparent);
+}
+.spotifyFooterInfo b,
+.spotifyFooterInfo span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyFooterInfo b {
+  font-size: 24px;
+}
+.spotifyFooterInfo span {
+  color: #ddd;
+  font-size: 18px;
+}
+.exactZone.spotifyFooterControl {
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #040404;
+}
+.exactZone.spotifyFooterControl svg {
+  width: 31px;
+  height: 31px;
+  stroke-width: 2.8;
+}
+.exactZone.spotifyFooterPlay {
+  border: 1px solid #ff2c40;
+  background: #670009;
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.82);
+}
+
+.spotifyCallback {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: radial-gradient(circle, #360006, #050505 58%, #000);
+  color: #fff;
+  text-align: center;
+}
+.spotifyCallbackMark {
+  color: #ff182b;
+  font-size: 68px;
+  font-weight: 1000;
+  font-style: italic;
+  text-shadow: 0 0 24px #f00;
+}
+.spotifyCallback h1 {
+  margin: 0;
+  font-size: 42px;
+  font-style: italic;
+}
+.spotifyCallback p {
+  margin: 0;
+  color: #ddd;
+  font-size: 18px;
+}
+
+/* Aplicativo Spotify integrado ao cockpit VORAX. */
+.spotifyWork {
+  padding-bottom: 12px;
+}
+.spotifyWork > article {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 65% 0%, rgba(112, 0, 15, 0.28), transparent 38%),
+    linear-gradient(145deg, rgba(13, 13, 15, 0.98), rgba(2, 2, 3, 0.99));
+  box-shadow: inset 0 0 36px rgba(255, 18, 43, 0.08);
+}
+.spotifyAppScreen {
+  --spotify-green: #1ed760;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 72px minmax(0, 1fr);
+  overflow: hidden;
+}
+.spotifyAppHeader {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 58px 160px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.19);
+  background: linear-gradient(180deg, rgba(22, 22, 25, 0.96), rgba(5, 5, 6, 0.96));
+}
+.spotifyAppHeader button,
+.spotifyAppMediaCard,
+.spotifyAppTrackRow,
+.spotifyAppStatus button,
+.spotifyAppAuthState button,
+.spotifyAppBottomPlayer button {
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.spotifyAppHeader button:active,
+.spotifyAppMediaCard:active,
+.spotifyAppTrackRow:active,
+.spotifyAppStatus button:active,
+.spotifyAppAuthState button:active,
+.spotifyAppBottomPlayer button:active {
+  transform: scale(0.95);
+  filter: brightness(1.18);
+}
+.spotifyAppHeader button:focus-visible,
+.spotifyAppMediaCard:focus-visible,
+.spotifyAppTrackRow:focus-visible,
+.spotifyAppStatus button:focus-visible,
+.spotifyAppAuthState button:focus-visible,
+.spotifyAppBottomPlayer button:focus-visible,
+.spotifyAppScreen input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.spotifyAppBack {
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #410006, #9f0714);
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.52);
+}
+.spotifyAppBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+}
+.spotifyAppBrandMark,
+.spotifyAppAuthLogo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--spotify-green);
+  color: #06130a;
+  box-shadow: 0 0 18px rgba(30, 215, 96, 0.34);
+}
+.spotifyAppHeader nav {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.spotifyAppHeader nav button {
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 24px;
+  background: #0a0a0b;
+}
+.spotifyAppHeader nav button.isActive {
+  border-color: #ff5362;
+  background: linear-gradient(180deg, #aa0b18, #580008);
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.7), inset 0 0 12px rgba(255, 255, 255, 0.16);
+}
+.spotifyAppHeader nav svg {
+  width: 20px;
+}
+.spotifyAppProfile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 24px;
+  background: #09090a;
+}
+.spotifyAppProfile img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.spotifyAppContent {
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+}
+.spotifyAppRouteSlot {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-color: #bd0a1b #111;
+}
+.spotifyAppAuthState,
+.spotifyAppStatus {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.spotifyAppPlaybackError {
+  min-height: 60px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid #ff6674;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(111, 0, 13, 0.94), rgba(35, 8, 12, 0.94));
+  color: #ffd5d9;
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.25);
+}
+.spotifyAppPlaybackError span {
+  display: flex;
+  flex-direction: column;
+}
+.spotifyAppPlaybackError button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+.spotifyAppAuthState {
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, rgba(120, 0, 15, 0.28), transparent 38%);
+}
+.spotifyAppAuthState h1,
+.spotifyAppAuthState p {
+  max-width: 680px;
+  margin: 0;
+}
+.spotifyAppAuthState p {
+  color: #c9c9cd;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.spotifyAppAuthState p.spotifyAppAuthError {
+  color: #ff96a1;
+}
+.spotifyAppAuthState button,
+.spotifyAppStatus button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 24px;
+  border-radius: 25px;
+  background: linear-gradient(180deg, #d81326, #670009);
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.55);
+  font-weight: 800;
+}
+.spotifyAppAuthLogo {
+  width: 72px;
+  height: 72px;
+  font-size: 30px;
+}
+.spotifyAppStatus.isError {
+  color: #ffb2ba;
+}
+.spotifyAppSpinner {
+  animation: spotifyAppSpin 0.85s linear infinite;
+}
+@keyframes spotifyAppSpin { to { transform: rotate(360deg); } }
+.spotifyAppArtwork {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #09090b;
+  object-fit: contain;
+}
+.spotifyAppArtworkFallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #321017, #09090b);
+  color: #ff4253;
+}
+.spotifyAppArtworkFallback svg {
+  width: 42%;
+  height: 42%;
+}
+.spotifyAppMediaCard {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1b1b1e, #070708);
+  text-align: left;
+}
+.spotifyAppMediaCard:hover {
+  border-color: rgba(255, 65, 83, 0.7);
+  box-shadow: inset 0 0 20px rgba(255, 0, 30, 0.08);
+}
+.spotifyAppMediaCardCopy,
+.spotifyAppTrackCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spotifyAppMediaCardCopy b,
+.spotifyAppMediaCardCopy small,
+.spotifyAppTrackCopy b,
+.spotifyAppTrackCopy small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyAppMediaCardCopy small,
+.spotifyAppTrackCopy small {
+  color: #b9b9be;
+}
+.spotifyAppMediaBadge {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+.spotifyAppTrackRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 74px 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(13, 13, 15, 0.86);
+  text-align: left;
+}
+.spotifyAppTrackRow + .spotifyAppTrackRow {
+  margin-top: 6px;
+}
+.spotifyAppTrackRow .spotifyAppArtwork {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+}
+.spotifyAppTrackRow.isActive {
+  border-color: #ff4252;
+  background: linear-gradient(90deg, rgba(144, 0, 15, 0.75), rgba(18, 8, 10, 0.92));
+  box-shadow: 0 0 14px rgba(255, 0, 30, 0.34);
+}
+.spotifyAppTrackRow:disabled,
+.spotifyAppBottomPlayer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.spotifyAppTrackIndex,
+.spotifyAppTrackDuration {
+  color: #bbb;
+  text-align: center;
+}
+.spotifyAppTrackPlay {
+  display: grid;
+  place-items: center;
+}
+.spotifyAppBottomPlayer {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 330px 210px minmax(260px, 1fr) 250px;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 36px 36px 0 0;
+  background:
+    linear-gradient(115deg, #060607 0 43%, rgba(106, 0, 12, 0.62) 54%, #080809 64%),
+    #050506;
+  box-shadow: 0 -2px 18px rgba(255, 0, 30, 0.26);
+}
+.spotifyAppBottomTrack {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spotifyAppBottomTrack .spotifyAppArtwork {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+}
+.spotifyAppBottomTrack span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spotifyAppBottomTrack b,
+.spotifyAppBottomTrack small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyAppBottomTrack small {
+  color: #c3c3c6;
+}
+.spotifyAppBottomTransport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.spotifyAppBottomTransport button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.spotifyAppBottomTransport button.isPrimary {
+  width: 62px;
+  height: 62px;
+  border: 1px solid #ff4a59;
+  background: #77000b;
+  box-shadow: 0 0 17px #f00;
+}
+.spotifyAppBottomProgress,
+.spotifyAppBottomVolume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spotifyAppBottomProgress span {
+  width: 40px;
+  color: #d0d0d3;
+  font-size: 13px;
+  text-align: center;
+}
+.spotifyAppBottomProgress input,
+.spotifyAppBottomVolume input {
+  flex: 1;
+  min-width: 0;
+}
+.spotifyAppBottomProgress input[type='range'] {
+  appearance: none;
+  height: 7px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ff182b var(--spotify-app-progress), #3c3c3f var(--spotify-app-progress));
+}
+.spotifyAppBottomProgress input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff182b;
+  box-shadow: 0 0 10px #f00;
+}
+.spotifyAppBottomVolume b {
+  width: 42px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spotifyAppHome,
+.spotifyAppSearch,
+.spotifyAppLibrary {
+  min-height: 100%;
+}
+.spotifyAppHome h1 {
+  margin: 0 0 10px;
+  font-size: 25px;
+}
+.spotifyAppQuickGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.spotifyAppQuickCard {
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 13px;
+  background: linear-gradient(90deg, #261017, #111114);
+  color: #fff;
+  text-align: left;
+}
+.spotifyAppQuickCard.isLiked {
+  background: linear-gradient(100deg, #481c72, #241036 44%, #111114);
+}
+.spotifyAppQuickCard span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spotifyAppQuickCard small {
+  color: #bbb;
+}
+.spotifyAppQuickCard:disabled {
+  opacity: 0.55;
+}
+.spotifyAppSection {
+  min-width: 0;
+}
+.spotifyAppSection h2,
+.spotifyAppSectionTitle h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.spotifyAppSectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.spotifyAppSectionTitle svg {
+  width: 19px;
+  color: #ff4353;
+}
+.spotifyAppCardRail {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.spotifyAppCardRail .spotifyAppMediaCard {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+}
+.spotifyAppCardRail .spotifyAppArtwork {
+  width: 70px;
+  height: 70px;
+}
+.spotifyAppCardRail .spotifyAppMediaBadge {
+  display: none;
+}
+.spotifyAppHomeColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.spotifyAppHomeColumns .spotifyAppTrackRow {
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  min-height: 48px;
+  padding: 4px 8px;
+}
+.spotifyAppHomeColumns .spotifyAppTrackRow .spotifyAppArtwork {
+  width: 42px;
+  height: 42px;
+}
+.spotifyAppHomeColumns .spotifyAppTrackDuration {
+  display: none;
+}
+.spotifyAppSearchBox {
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #ff4151;
+  border-radius: 28px;
+  background: #121215;
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.38);
+}
+.spotifyAppSearchBox input {
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 17px;
+}
+.spotifyAppSearchBox button {
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+.spotifyAppSearchResults {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.spotifyAppSearchTracks {
+  grid-row: span 2;
+}
+.spotifyAppResultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.spotifyAppResultGrid .spotifyAppMediaCard:nth-child(n + 5) {
+  display: none;
+}
+.spotifyAppResultGrid .spotifyAppArtwork {
+  max-height: 105px;
+}
+.spotifyAppLibraryTabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.spotifyAppLibraryTabs button,
+.spotifyAppLoadMore {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  background: #101012;
+  color: #fff;
+}
+.spotifyAppLibraryTabs button.isActive {
+  border-color: #ff4858;
+  background: linear-gradient(#9c0916, #550007);
+  box-shadow: 0 0 15px rgba(255, 0, 30, 0.55);
+}
+.spotifyAppLibraryGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+.spotifyAppLibraryTracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+}
+
+.spotifyAppDetail {
+  min-height: 100%;
+  padding-bottom: 8px;
+}
+.spotifyAppDetailHero {
+  min-height: 250px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: end;
+  gap: 24px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 72, 88, 0.42);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(255, 24, 48, 0.23), transparent 36%),
+    linear-gradient(125deg, rgba(91, 0, 12, 0.82), rgba(18, 9, 12, 0.96) 52%, #070708);
+  box-shadow: inset 0 0 38px rgba(255, 0, 30, 0.1), 0 0 18px rgba(255, 0, 30, 0.12);
+}
+.spotifyAppDetailHero.isArtist {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(30, 215, 96, 0.2), transparent 34%),
+    linear-gradient(125deg, rgba(48, 7, 16, 0.9), rgba(12, 12, 14, 0.98));
+}
+.spotifyAppDetailArtwork {
+  width: 210px;
+  height: 210px;
+  border-radius: 16px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 35, 54, 0.2);
+}
+.spotifyAppDetailHero.isArtist .spotifyAppDetailArtwork {
+  border-radius: 50%;
+}
+.spotifyAppDetailHeroCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.spotifyAppDetailHeroCopy h1 {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spotifyAppDetailHeroCopy p {
+  max-width: 840px;
+  margin: 0;
+  color: #c8c8cc;
+  line-height: 1.4;
+}
+.spotifyAppDetailEyebrow,
+.spotifyAppDetailMeta,
+.spotifyAppDetailMeta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.spotifyAppDetailEyebrow {
+  color: #ff6573;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.spotifyAppDetailEyebrow svg,
+.spotifyAppDetailMeta svg {
+  width: 18px;
+}
+.spotifyAppDetailMeta {
+  flex-wrap: wrap;
+  color: #c9c9cc;
+}
+.spotifyAppDetailMeta > * + *::before {
+  content: '•';
+  margin-right: 7px;
+  color: #ff4050;
+}
+.spotifyAppPrimaryPlay,
+.spotifyAppArtistLink,
+.spotifyAppDetailNotice button {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.spotifyAppPrimaryPlay {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 5px;
+  padding: 0 22px;
+  border-color: #ff5362;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #d8172b, #77000b);
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.55);
+  font-weight: 800;
+}
+.spotifyAppPrimaryPlay:active,
+.spotifyAppDetailNotice button:active {
+  transform: scale(0.96);
+}
+.spotifyAppPrimaryPlay:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.spotifyAppArtistLink {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.spotifyAppDetailBody,
+.spotifyAppDetailAlbums {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 17px;
+  background: rgba(7, 7, 8, 0.72);
+}
+.spotifyAppDetailBody h2,
+.spotifyAppDetailAlbums h2 {
+  margin: 0 0 10px;
+}
+.spotifyAppDetailColumns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+}
+.spotifyAppDetailAlbumGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.spotifyAppDetailNotice {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #ff7c87;
+  border-radius: 15px;
+  background: rgba(100, 0, 12, 0.56);
+  color: #ffd6da;
+}
+.spotifyAppDetailNotice span {
+  display: flex;
+  flex-direction: column;
+}
+.spotifyAppDetailNotice button {
+  padding: 0 16px;
+  border-radius: 24px;
+  background: #73000b;
+}
+@media (max-width: 1200px) {
+  .spotifyAppDetailColumns { grid-template-columns: 1fr; }
+  .spotifyAppDetailAlbumGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.spotifyAppLoadMore {
+  margin: 16px auto 4px;
+  border-color: #ff4252;
+}
+
+/* Spotify cockpit dashboard — faithful to the full-page VORAX reference. */
+.spotifyAppScreen {
+  grid-template-rows: 136px minmax(0, 1fr);
+}
+.spotifyAppHeader {
+  display: block;
+  padding: 8px 14px 10px;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.99), rgba(4, 4, 5, 0.99));
+}
+.spotifyAppHeaderTop {
+  display: grid;
+  grid-template-columns: 64px 225px minmax(360px, 1fr) 180px;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+}
+.spotifyAppBack {
+  width: 56px;
+  height: 50px;
+  background: linear-gradient(145deg, #141416, #080809);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.04);
+}
+.spotifyAppBrand {
+  font-size: 26px;
+}
+.spotifyBrandIcon {
+  width: 50px;
+  height: 50px;
+  display: block;
+  color: #1ed760;
+  filter: drop-shadow(0 0 9px rgba(30, 215, 96, 0.28));
+}
+.spotifyBrandIcon svg {
+  width: 100%;
+  height: 100%;
+}
+.spotifyBrandIcon path {
+  fill: none;
+  stroke: #07130a;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+.spotifyBrandIcon.spotifyAppAuthLogo {
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  background: transparent;
+  color: #1ed760;
+  box-shadow: none;
+}
+.spotifyAppGlobalSearch {
+  height: 48px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(19, 19, 21, 0.98), rgba(8, 8, 9, 0.98));
+}
+.spotifyAppGlobalSearch svg {
+  width: 25px;
+  height: 25px;
+}
+.spotifyAppGlobalSearch input {
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+.spotifyAppGlobalSearch input::placeholder { color: #c7c7ca; }
+.spotifyAppProfile {
+  height: 50px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.spotifyAppProfile .spotifyAppArtwork {
+  width: 36px;
+  height: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.spotifyAppHeader nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.spotifyAppHeader nav button {
+  min-width: 0;
+  min-height: 50px;
+  border-radius: 17px;
+  font-size: 17px;
+}
+.spotifyAppContent { padding: 10px 14px; }
+.spotifyAppRouteSlot { overflow: auto; }
+.spotifyDashboardHome {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  grid-template-rows: minmax(220px, 1fr) minmax(210px, 1fr);
+  gap: 12px;
+}
+.spotifyHomeWarning {
+  position: absolute;
+  z-index: 4;
+  top: 8px;
+  left: 50%;
+  max-width: 650px;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border: 1px solid #ff5867;
+  border-radius: 18px;
+  background: rgba(68, 3, 11, 0.94);
+  color: #ffd8dc;
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.34);
+}
+.spotifyFeaturedPlayer,
+.spotifyDashboardPanel {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(125, 0, 16, 0.35), transparent 44%),
+    linear-gradient(145deg, rgba(17, 12, 14, 0.98), rgba(3, 3, 4, 0.99));
+  box-shadow: inset 0 0 26px rgba(255, 0, 30, 0.055);
+  overflow: hidden;
+}
+.spotifyFeaturedPlayer {
+  display: grid;
+  grid-template-columns: minmax(165px, 0.42fr) minmax(0, 0.58fr);
+  gap: 14px;
+  padding: 14px;
+  border-color: rgba(255, 126, 137, 0.55);
+}
+.spotifyFeaturedPlayer > .spotifyAppArtwork {
+  width: 100%;
+  height: 100%;
+  max-height: 236px;
+  aspect-ratio: 1;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.28);
+}
+.spotifyFeaturedCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.spotifyFeaturedTitle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: start;
+  gap: 8px;
+}
+.spotifyFeaturedTitle span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spotifyFeaturedTitle b,
+.spotifyFeaturedTitle small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyFeaturedTitle b { font-size: 22px; }
+.spotifyFeaturedTitle small { color: #e7e7e9; font-size: 16px; }
+.spotifyFeaturedTitle button,
+.spotifyFeaturedControls button,
+.spotifyCompactTrack button,
+.spotifyDashboardTitle button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.spotifyFeaturedTitle button.isActive,
+.spotifyFeaturedControls button.isActive,
+.spotifyCompactTrack button.isActive { color: #ff2438; }
+.spotifyFeaturedTitle button svg { width: 30px; height: 30px; }
+.spotifyFeaturedProgress {
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  margin: 17px 0 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff182b var(--spotify-featured-progress), #3d3d40 var(--spotify-featured-progress));
+}
+.spotifyFeaturedProgress::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff182b;
+  box-shadow: 0 0 10px #f00;
+}
+.spotifyFeaturedTimes {
+  display: flex;
+  justify-content: space-between;
+  color: #e4e4e6;
+  font-size: 13px;
+}
+.spotifyFeaturedControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.spotifyFeaturedControls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.spotifyFeaturedControls button.isPrimary {
+  width: 64px;
+  height: 64px;
+  border: 1px solid #ff4253;
+  background: linear-gradient(180deg, #a20b19, #5d0008);
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.75), inset 0 0 13px rgba(255, 255, 255, 0.13);
+}
+.spotifyFeaturedControls button:disabled,
+.spotifyCompactTrack button:disabled,
+.spotifyRecentGrid button:disabled { opacity: 0.45; cursor: not-allowed; }
+.spotifyDashboardPanel { padding: 10px 14px 12px; }
+.spotifyDashboardTitle {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.spotifyDashboardTitle h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+}
+.spotifyDashboardTitle h2 svg { width: 24px; }
+.spotifyDashboardTitle button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #f1f1f2;
+}
+.spotifyDashboardTitle button span { font-size: 28px; }
+.spotifyTitleBars {
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(90deg, #fff 0 3px, transparent 3px 7px, #fff 7px 11px, transparent 11px 15px, #fff 15px 19px);
+  clip-path: polygon(0 100%, 0 34%, 16% 34%, 16% 100%, 36% 100%, 36% 0, 54% 0, 54% 100%, 73% 100%, 73% 50%, 91% 50%, 91% 100%);
+}
+.spotifyDashboardCardGrid,
+.spotifyRecentGrid {
+  height: calc(100% - 36px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.spotifyDashboardCard,
+.spotifyRecentGrid > button {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.spotifyDashboardCard .spotifyAppArtwork,
+.spotifyRecentGrid .spotifyAppArtwork {
+  width: 100%;
+  max-height: 145px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  object-fit: cover;
+}
+.spotifyDashboardCard b,
+.spotifyRecentGrid b,
+.spotifyRecentGrid small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyRecentGrid small { color: #d0d0d2; }
+.spotifyTopTracks {
+  height: calc(100% - 36px);
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.spotifyCompactTrack {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 44px 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.27);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(21, 21, 23, 0.95), rgba(8, 8, 9, 0.95));
+}
+.spotifyCompactTrack.isActive {
+  border-color: #ff3e4f;
+  background: linear-gradient(90deg, rgba(129, 0, 14, 0.92), rgba(22, 8, 11, 0.96));
+  box-shadow: 0 0 15px rgba(255, 0, 30, 0.38);
+}
+.spotifyCompactTrack .spotifyAppArtwork {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.spotifyCompactTrack > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spotifyCompactTrack b,
+.spotifyCompactTrack small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.spotifyCompactTrack small { color: #dddde0; }
+.spotifyAppBottomPlayer {
+  grid-template-columns: 390px 230px minmax(300px, 1fr);
+  border-radius: 42px 42px 0 0;
+}
+.spotifyAppBottomProgress { display: none; }
+.spotifyAppBottomVolume { justify-self: end; width: min(430px, 100%); }
+.spotifyAppPlaybackError {
+  position: absolute;
+  z-index: 8;
+  top: 10px;
+  left: 50%;
+  width: min(720px, calc(100% - 40px));
+  transform: translateX(-50%);
+}
+@media (max-width: 1250px) {
+  .spotifyAppHeaderTop { grid-template-columns: 58px 180px minmax(280px, 1fr) 140px; }
+  .spotifyAppBrand { font-size: 22px; }
+  .spotifyDashboardCardGrid,
+  .spotifyRecentGrid { gap: 7px; }
+  .spotifyFeaturedPlayer { grid-template-columns: 155px minmax(0, 1fr); }
+}
+
+/* Shared VORAX cockpit language for every Spotify route. */
+.spotifyAppScreen {
+  --spotify-cockpit-panel:
+    radial-gradient(circle at 78% 15%, rgba(119, 0, 17, 0.24), transparent 42%),
+    linear-gradient(145deg, rgba(19, 17, 19, 0.98), rgba(3, 3, 4, 0.99));
+  --spotify-cockpit-panel-soft:
+    radial-gradient(circle at 82% 12%, rgba(91, 0, 14, 0.2), transparent 38%),
+    linear-gradient(155deg, rgba(16, 16, 18, 0.97), rgba(5, 5, 6, 0.99));
+  --spotify-cockpit-border: rgba(255, 255, 255, 0.28);
+  --spotify-cockpit-border-hot: rgba(255, 61, 78, 0.76);
+  --spotify-cockpit-glow: 0 0 18px rgba(255, 0, 30, 0.2), inset 0 0 28px rgba(255, 0, 30, 0.055);
+  --spotify-cockpit-radius: 19px;
+}
+
+.spotifyAppHeader {
+  position: relative;
+  border: 1px solid var(--spotify-cockpit-border);
+  border-radius: 22px 22px 0 0;
+  background:
+    radial-gradient(circle at 74% -50%, rgba(118, 0, 16, 0.25), transparent 45%),
+    linear-gradient(180deg, rgba(16, 16, 18, 0.99), rgba(4, 4, 5, 0.99));
+  box-shadow: var(--spotify-cockpit-glow);
+}
+
+.spotifyAppHeader::after {
+  position: absolute;
+  right: 18px;
+  bottom: -1px;
+  left: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff2438 20%, #ff2438 80%, transparent);
+  box-shadow: 0 0 8px rgba(255, 0, 30, 0.75);
+  content: '';
+}
+
+.spotifyAppBack,
+.spotifyAppProfile,
+.spotifyAppGlobalSearch,
+.spotifyAppHeader nav button,
+.spotifyAppLibraryTabs button,
+.spotifyAppLoadMore {
+  border-color: var(--spotify-cockpit-border);
+  background: linear-gradient(180deg, rgba(23, 23, 26, 0.98), rgba(6, 6, 7, 0.99));
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.025);
+}
+
+.spotifyAppBack {
+  border-color: var(--spotify-cockpit-border-hot);
+  background: linear-gradient(145deg, rgba(35, 15, 18, 0.98), rgba(8, 8, 9, 0.99));
+  box-shadow: 0 0 13px rgba(255, 0, 30, 0.22), inset 0 0 14px rgba(255, 0, 30, 0.08);
+}
+
+.spotifyAppHeader nav button.isActive,
+.spotifyAppLibraryTabs button.isActive {
+  border-color: #ff5362;
+  background: linear-gradient(180deg, #ba0b1b, #620008);
+  box-shadow: 0 0 19px rgba(255, 0, 30, 0.66), inset 0 0 14px rgba(255, 255, 255, 0.14);
+}
+
+.spotifyAppContent {
+  background:
+    radial-gradient(circle at 74% 12%, rgba(100, 0, 15, 0.09), transparent 34%),
+    linear-gradient(180deg, rgba(6, 6, 7, 0.9), rgba(2, 2, 3, 0.98));
+}
+
+.spotifyAppRouteSlot {
+  padding: 2px 5px 4px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #ed1429 rgba(21, 21, 23, 0.95);
+}
+
+.spotifyAppRouteSlot::-webkit-scrollbar { width: 10px; }
+.spotifyAppRouteSlot::-webkit-scrollbar-track {
+  border-radius: 10px;
+  background: rgba(21, 21, 23, 0.95);
+}
+.spotifyAppRouteSlot::-webkit-scrollbar-thumb {
+  border: 2px solid #171719;
+  border-radius: 10px;
+  background: linear-gradient(#ff2035, #b00013);
+  box-shadow: 0 0 10px rgba(255, 0, 30, 0.55);
+}
+
+.spotifyAppSurface.is-collection > .spotifyAppSearch,
+.spotifyAppSurface.is-collection > .spotifyAppLibrary,
+.spotifyAppSurface.is-detail > .spotifyAppDetail {
+  min-height: 100%;
+  padding: 14px;
+  border: 1px solid var(--spotify-cockpit-border);
+  border-radius: var(--spotify-cockpit-radius);
+  background: var(--spotify-cockpit-panel);
+  box-shadow: var(--spotify-cockpit-glow);
+}
+
+.spotifyAppSection,
+.spotifyAppDetailBody,
+.spotifyAppDetailAlbums {
+  padding: 13px;
+  border: 1px solid var(--spotify-cockpit-border);
+  border-radius: 17px;
+  background: var(--spotify-cockpit-panel-soft);
+  box-shadow: inset 0 0 24px rgba(255, 0, 30, 0.035);
+}
+
+.spotifyAppSection h2,
+.spotifyAppSectionTitle h2,
+.spotifyAppDetailBody h2,
+.spotifyAppDetailAlbums h2 {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.spotifyAppSearchBox {
+  border-color: var(--spotify-cockpit-border-hot);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(114, 0, 16, 0.24), transparent 42%),
+    linear-gradient(180deg, rgba(25, 24, 27, 0.98), rgba(7, 7, 8, 0.99));
+  box-shadow: 0 0 17px rgba(255, 0, 30, 0.24), inset 0 0 18px rgba(255, 0, 30, 0.05);
+}
+
+.spotifyAppSearchResults { gap: 14px; }
+.spotifyAppSearchResults .spotifyAppSection { min-height: 0; }
+
+.spotifyAppMediaCard {
+  overflow: hidden;
+  border-color: var(--spotify-cockpit-border);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(91, 0, 14, 0.18), transparent 45%),
+    linear-gradient(155deg, rgba(27, 27, 30, 0.98), rgba(7, 7, 8, 0.99));
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.018);
+}
+
+.spotifyAppMediaCard::after {
+  position: absolute;
+  right: 10%;
+  bottom: 0;
+  left: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 38, 57, 0.72), transparent);
+  content: '';
+  opacity: 0.5;
+}
+
+.spotifyAppMediaCard:hover,
+.spotifyAppMediaCard:focus-visible {
+  border-color: var(--spotify-cockpit-border-hot);
+  background:
+    radial-gradient(circle at 78% 0%, rgba(145, 0, 20, 0.27), transparent 48%),
+    linear-gradient(155deg, rgba(32, 25, 28, 0.99), rgba(8, 8, 9, 0.99));
+  box-shadow: 0 0 17px rgba(255, 0, 30, 0.2), inset 0 0 22px rgba(255, 0, 30, 0.06);
+}
+
+.spotifyAppMediaCard .spotifyAppArtwork {
+  border: 1px solid rgba(255, 255, 255, 0.21);
+  border-radius: 13px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+.spotifyAppTrackRow,
+.spotifyCompactTrack {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, rgba(22, 22, 24, 0.97), rgba(7, 7, 8, 0.98));
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.018);
+}
+
+.spotifyAppTrackRow:hover {
+  border-color: rgba(255, 75, 91, 0.58);
+  background: linear-gradient(90deg, rgba(62, 8, 16, 0.74), rgba(10, 10, 11, 0.98));
+}
+
+.spotifyAppTrackRow.isActive,
+.spotifyCompactTrack.isActive {
+  border-color: #ff4657;
+  background: linear-gradient(90deg, rgba(151, 0, 18, 0.9), rgba(25, 7, 10, 0.97));
+  box-shadow: 0 0 17px rgba(255, 0, 30, 0.4), inset 0 0 16px rgba(255, 74, 91, 0.08);
+}
+
+.spotifyAppLibraryTabs {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 54, 72, 0.22);
+}
+
+.spotifyAppLibraryGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.spotifyAppDetailHero {
+  min-height: 216px;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 22px;
+  padding: 16px 20px;
+  border-color: var(--spotify-cockpit-border-hot);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 24, 48, 0.21), transparent 34%),
+    radial-gradient(circle at 84% 5%, rgba(114, 0, 17, 0.22), transparent 38%),
+    linear-gradient(125deg, rgba(61, 4, 13, 0.9), rgba(16, 12, 14, 0.97) 54%, #050506);
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.2), inset 0 0 34px rgba(255, 0, 30, 0.07);
+}
+
+.spotifyAppDetailArtwork {
+  width: 174px;
+  height: 174px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.56), 0 0 17px rgba(255, 35, 54, 0.23);
+}
+
+.spotifyAppDetailHeroCopy h1 { font-size: clamp(30px, 3.4vw, 52px); }
+
+.spotifyAppPrimaryPlay {
+  border-color: #ff6070;
+  background: linear-gradient(180deg, #c80d20, #680008);
+  box-shadow: 0 0 20px rgba(255, 0, 30, 0.58), inset 0 0 12px rgba(255, 255, 255, 0.12);
+}
+
+.spotifyFeaturedPlayer,
+.spotifyDashboardPanel {
+  border-color: var(--spotify-cockpit-border);
+  background: var(--spotify-cockpit-panel);
+  box-shadow: var(--spotify-cockpit-glow);
+}
+
+.spotifyFeaturedPlayer {
+  border-color: var(--spotify-cockpit-border-hot);
+  background:
+    radial-gradient(circle at 82% 22%, rgba(145, 0, 21, 0.3), transparent 42%),
+    linear-gradient(145deg, rgba(40, 10, 15, 0.98), rgba(6, 6, 7, 0.99));
+}
+
+.spotifyDashboardCard .spotifyAppArtwork,
+.spotifyRecentGrid .spotifyAppArtwork {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.43), 0 0 10px rgba(255, 0, 30, 0.08);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.spotifyDashboardCard:hover .spotifyAppArtwork,
+.spotifyRecentGrid > button:hover .spotifyAppArtwork {
+  border-color: var(--spotify-cockpit-border-hot);
+  box-shadow: 0 0 17px rgba(255, 0, 30, 0.28);
+  transform: translateY(-2px);
+}
+
+.spotifyAppBottomPlayer {
+  border-color: rgba(255, 255, 255, 0.38);
+  background:
+    radial-gradient(circle at 68% 0%, rgba(142, 0, 20, 0.3), transparent 34%),
+    linear-gradient(112deg, #050506 0 43%, rgba(92, 0, 12, 0.72) 54%, #070708 66%);
+  box-shadow: 0 -2px 19px rgba(255, 0, 30, 0.28), inset 0 8px 24px rgba(255, 255, 255, 0.018);
+}
+
+@media (max-width: 1250px) {
+  .spotifyAppSurface.is-collection > .spotifyAppSearch,
+  .spotifyAppSurface.is-collection > .spotifyAppLibrary,
+  .spotifyAppSurface.is-detail > .spotifyAppDetail { padding: 10px; }
+  .spotifyAppLibraryGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .spotifyAppSearchResults { grid-template-columns: 1.35fr repeat(3, minmax(180px, 1fr)); }
+}
+
+/* Native React cockpit frame — geometry measured from the 1672 × 941 home reference. */
+.cockpitStage > .cockpitFrame {
+  --cockpit-red: #ff182b;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1672px;
+  height: 941px;
+  display: grid;
+  grid-template-rows: 78px 17px 722px 124px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% -18%, rgba(73, 0, 9, 0.85), transparent 42%),
+    #020203;
+  transform: translate(-50%, -50%) scale(var(--cockpit-scale));
+  transform-origin: center;
+}
+
+.cockpitHeader {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 66px 0 55px;
+  border-top: 7px solid #333;
+  background: linear-gradient(180deg, #080809, #020203);
+}
+.cockpitHeader .clock { font-size: 30px; }
+.cockpitHeader .clock span { font-size: 19px; }
+.cockpitHeader .brand > b { font-size: 31px; }
+.cockpitHeader .brand small { font-size: 15px; }
+.cockpitHeader .status { gap: 16px; font-size: 21px; }
+.cockpitHeader .status svg { width: 27px; height: 27px; }
+
+.cockpitNeonLine {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(255, 0, 30, 0.08), transparent);
+}
+.cockpitNeonLine::before,
+.cockpitNeonLine::after {
+  position: absolute;
+  top: -4px;
+  width: 410px;
+  height: 9px;
+  border-top: 3px solid #ff1a31;
+  border-radius: 50%;
+  box-shadow: 0 -2px 12px #f00;
+  content: '';
+}
+.cockpitNeonLine::before { left: 475px; transform: rotate(2deg); }
+.cockpitNeonLine::after { right: 475px; transform: rotate(-2deg); }
+
+.cockpitBody {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 18px;
+  padding: 10px 16px 33px 12px;
+}
+
+.cockpitSidebar {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  padding: 5px 0;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(18, 18, 20, 0.99), rgba(2, 2, 3, 0.99));
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.025);
+}
+.cockpitSidebar button {
+  width: 100%;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: transparent;
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cockpitSidebar button svg { width: 34px; height: 34px; }
+.cockpitSidebar button.active {
+  border-color: #ff6573;
+  background:
+    radial-gradient(circle, rgba(255, 44, 64, 0.72), rgba(128, 0, 14, 0.88) 60%, rgba(43, 0, 5, 0.95));
+  box-shadow: 0 0 22px #f00, inset 0 0 20px rgba(255, 180, 186, 0.23);
+  text-shadow: 0 0 8px #fff;
+}
+.cockpitSidebar button:focus-visible,
+.cockpitFrame button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
+}
+
+.cockpitContent {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.voraxPageHeader {
+  height: 88px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(720px, 1.6fr);
+  align-items: center;
+  gap: 28px;
+}
+.voraxPageHeading h1 { margin: 0; font-size: 37px; line-height: 1; }
+.voraxPageHeading p { margin: 6px 0 0; color: #f2f2f3; font-size: 17px; }
+.voraxPageTabs {
+  min-width: 0;
+  height: 58px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 17px;
+  background: linear-gradient(180deg, #19191b, #070708);
+}
+.voraxPageTabs button {
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.voraxPageTabs button:last-child { border-right: 0; }
+.voraxPageTabs button svg { width: 28px; height: 28px; }
+.voraxPageTabs button.isActive {
+  background: radial-gradient(circle, #ff2b3d, #8f0010 70%);
+  box-shadow: inset 0 0 13px rgba(255, 255, 255, 0.24), 0 0 18px #f00;
+  text-shadow: 0 0 8px #fff;
+}
+.voraxSurface {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 18px;
+  background: radial-gradient(circle at 80% 8%, rgba(115, 0, 15, 0.19), transparent 42%), linear-gradient(145deg, #111113, #040405);
+  box-shadow: inset 0 0 24px rgba(255, 0, 30, 0.04);
+}
+.voraxSurfaceHeader {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+.voraxSurfaceHeader h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 21px; }
+.voraxSurfaceHeader h2 svg { width: 25px; height: 25px; }
+.voraxSurfaceBody { min-height: 0; }
+.cockpitFrame button { touch-action: manipulation; }
+.cockpitFrame button:active { transform: scale(0.97); filter: brightness(1.18); }
+
+/* Page-native layouts measured independently from their references. */
+.voraxHomePage {
+  position: relative;
+  width: 100%;
+  height: 679px;
+}
+.voraxHomePage > .voraxSurface { position: absolute; }
+.homeSpotifySurface { left: 0; top: 0; width: 721px; height: 316px; }
+.homeMapSurface { left: 740px; top: 0; right: 0; height: 316px; }
+.homeAppsSurface { left: 0; top: 332px; right: 0; height: 140px; border-color: #ff263a; }
+.homeRadioSurface { left: 0; top: 489px; width: 500px; height: 190px; }
+.homeSoundSurface { left: 517px; top: 489px; width: 459px; height: 190px; }
+.homeConnectivitySurface { left: 992px; top: 489px; right: 0; height: 190px; }
+.homeSpotifySurface .voraxSurfaceBody,
+.homeMapSurface .voraxSurfaceBody,
+.homeAppsSurface .voraxSurfaceBody { height: 100%; }
+.homeMapSurface .map { width: 100%; height: 100%; border-radius: 17px; }
+.homeAppsSurface .appGrid { height: 100%; padding: 9px 16px; }
+.homeAppsSurface .appGrid button { min-height: 118px; }
+.homeRadioSurface .voraxSurfaceBody,
+.homeSoundSurface .voraxSurfaceBody,
+.homeConnectivitySurface .voraxSurfaceBody { height: calc(100% - 44px); }
+.homeRadioSurface .radio,
+.homeSoundSurface .eq,
+.homeConnectivitySurface .connect { height: 100%; }
+
+.voraxMediaPage {
+  position: relative;
+  width: 100%;
+  height: 679px;
+}
+.voraxMediaPage > .voraxPageHeader { position: absolute; left: 0; top: 0; right: 0; }
+.voraxMediaPage > .voraxSurface { position: absolute; }
+.mediaPlayerSurface { left: 0; top: 100px; width: 650px; height: 290px; }
+.mediaRadioSurface { left: 668px; top: 100px; width: 365px; height: 290px; }
+.mediaSourcesSurface { left: 0; top: 403px; width: 1033px; height: 145px; }
+.mediaLibrarySurface { left: 0; top: 560px; width: 1033px; height: 119px; }
+.mediaSoundSurface { left: 1050px; top: 100px; right: 0; height: 579px; }
+.voraxMediaPlayer,
+.mediaPlayerSurface > .voraxSurfaceBody { height: 100%; }
+.mediaPlayerSurface .homeSpotifyPlayer { height: 100%; }
+.mediaRadioSurface .voraxSurfaceBody { height: calc(100% - 44px); }
+.mediaRadioSurface .radio { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.mediaRadioSurface .radio > div:first-child { margin: 18px; }
+.mediaRadioSurface .radio > div:first-child svg { width: 64px; height: 64px; }
+.mediaRadioSurface .radio b { font-size: 40px; }
+.mediaSourcesSurface .voraxSurfaceHeader,
+.mediaLibrarySurface .voraxSurfaceHeader { min-height: 36px; }
+.mediaSourcesSurface .voraxSurfaceBody { height: calc(100% - 36px); }
+.mediaSourcesSurface .cockpitSourceRail { padding-top: 0; }
+.mediaLibrarySurface .voraxSurfaceBody { height: calc(100% - 36px); }
+.mediaLibrarySurface .cockpitLibraryRail {
+  height: 100%;
+  grid-template-columns: repeat(6, 1fr);
+  padding-top: 0;
+}
+.mediaSoundSurface .voraxSurfaceBody { height: calc(100% - 44px); }
+.mediaSoundSurface .cockpitSoundPanel { height: 100%; padding: 0 22px 16px; }
+.mediaSoundSurface .cockpitSoundPanel .eq { height: 235px; margin-top: 18px; }
+.mediaSoundPreset { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; margin: 12px 0; }
+.mediaSoundPreset button,
+.mediaSoundAction {
+  min-height: 48px;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 12px;
+  background: linear-gradient(#1d1d1f,#070708);
+  color: #fff;
+}
+.mediaSoundPreset button { display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+.mediaSoundAction { width: 100%; display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 0 14px; font-size: 17px; }
+.mediaSoundAction svg:last-child { margin-left: auto; }
+.cockpitGrid {
+  position: relative;
+  width: 100%;
+  height: 679px;
+}
+.cockpitPanel {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 77% 12%, rgba(116, 0, 16, 0.24), transparent 42%),
+    linear-gradient(145deg, rgba(18, 17, 19, 0.99), rgba(3, 3, 4, 0.99));
+  box-shadow: inset 0 0 28px rgba(255, 0, 30, 0.045);
+}
+.cockpitPanel > h2 {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0 16px;
+  font-size: 21px;
+}
+.cockpitPanel > h2 svg { width: 24px; height: 24px; }
+.cockpitRegion-topPrimary { left: 0; top: 0; width: 721px; height: 316px; }
+.cockpitRegion-topSecondary { left: 740px; top: 0; right: 0; height: 316px; }
+.cockpitRegion-middleRail { left: 0; top: 344px; right: 0; height: 119px; }
+.cockpitRegion-lowerLeft { left: 0; top: 489px; width: 500px; height: 190px; }
+.cockpitRegion-lowerCenter { left: 517px; top: 489px; width: 459px; height: 190px; }
+.cockpitRegion-lowerRight { left: 992px; top: 489px; right: 0; height: 190px; }
+
+.cockpitPlayerPanel { border-color: rgba(255, 85, 100, 0.66); }
+.cockpitPlayerPanel > .card {
+  height: 100%;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.cockpitPlayerPanel .album { grid-template-columns: 190px minmax(0, 1fr); }
+.cockpitPlayerPanel .art { height: 190px; }
+.cockpitMapPanel .map { width: 100%; height: 100%; border-radius: 18px; }
+.cockpitAppRailPanel { border-color: #ff253a; box-shadow: 0 0 14px rgba(255, 0, 30, 0.28), inset 0 0 22px rgba(255, 0, 30, 0.06); }
+.cockpitAppRailPanel .appGrid { padding: 10px 16px; }
+.cockpitAppRailPanel .appGrid button { height: 96px; }
+.cockpitPanel > .radio,
+.cockpitPanel > .eq,
+.cockpitPanel > .connect { height: calc(100% - 44px); }
+.cockpitPanel > .eq { padding: 0 20px 8px; }
+.cockpitPanel > .connect { padding: 0 10px 10px; }
+
+.cockpitBottomPlayer {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 390px 330px minmax(360px, 1fr) 95px;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 30px 12px 75px;
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 48px 48px 0 0;
+  background:
+    radial-gradient(circle at 60% 0%, rgba(145, 0, 20, 0.35), transparent 34%),
+    linear-gradient(112deg, #060607 0 47%, rgba(96, 0, 13, 0.8) 58%, #050506 70%);
+  box-shadow: 0 -2px 18px rgba(255, 0, 30, 0.3);
+}
+.cockpitBottomPlayer .track,
+.cockpitBottomPlayer .transport,
+.cockpitBottomPlayer label { display: flex; align-items: center; }
+.cockpitBottomPlayer .track { gap: 14px; }
+.cockpitBottomPlayer .track span { min-width: 0; display: flex; flex-direction: column; }
+.cockpitBottomPlayer .track b,
+.cockpitBottomPlayer .track small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cockpitBottomPlayer .miniArt { width: 82px; height: 82px; display: grid; place-items: center; background: linear-gradient(145deg, #b20c1b, #260005); color: #ff263a; font-size: 27px; }
+.cockpitBottomPlayer .transport { justify-content: space-around; }
+.cockpitBottomPlayer button { min-width: 60px; min-height: 60px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 16px; background: #040405; color: #fff; }
+.cockpitBottomPlayer button.play { width: 82px; height: 82px; border-color: #ff4052; border-radius: 0; background: linear-gradient(#a20a18, #550007); box-shadow: 0 0 18px rgba(255, 0, 30, 0.7); }
+.cockpitBottomPlayer label { gap: 12px; }
+.cockpitBottomPlayer label input { flex: 1; accent-color: var(--cockpit-red); }
+.cockpitBottomPlayer label svg { width: 34px; height: 34px; }
+
+.homeSpotifyPlayer { height: 100%; padding: 12px 18px; }
+.homeSpotifyBrand {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 23px;
+  cursor: pointer;
+}
+.homeSpotifyBrand .spotifyLogo { width: 44px; height: 44px; }
+.homeSpotifyNow {
+  height: calc(100% - 50px);
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.homeSpotifyNow > .spotifyAppArtwork {
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.34);
+}
+.homeSpotifyCopy { min-width: 0; }
+.homeSpotifyTitle { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; }
+.homeSpotifyTitle span { min-width: 0; display: flex; flex-direction: column; }
+.homeSpotifyTitle b,
+.homeSpotifyTitle small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.homeSpotifyTitle b { font-size: 26px; }
+.homeSpotifyTitle small { margin-top: 5px; color: #eee; font-size: 18px; }
+.homeSpotifyTitle button,
+.homeSpotifyControls button {
+  min-width: 48px;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #070708;
+  color: #fff;
+}
+.homeSpotifyTitle button.isActive,
+.homeSpotifyControls button.isActive { color: #ff2438; }
+.homeSpotifyCopy > input {
+  width: 100%;
+  height: 8px;
+  margin-top: 14px;
+  appearance: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff182b var(--home-spotify-progress), #444 var(--home-spotify-progress));
+}
+.homeSpotifyCopy > input::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  appearance: none;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff182b;
+  box-shadow: 0 0 10px #f00;
+}
+.homeSpotifyTimes { display: flex; justify-content: space-between; margin-top: 3px; }
+.homeSpotifyControls { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.homeSpotifyControls button.isPrimary { width: 68px; height: 68px; border: 1px solid #ff4050; background: linear-gradient(#a20a18, #550007); box-shadow: 0 0 18px #f00; }
+.homeSpotifyConnect {
+  height: calc(100% - 50px);
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 18px;
+}
+.homeSpotifyConnect > .spotifyAppArtwork { width: 150px; height: 150px; }
+.homeSpotifyConnect > span { min-width: 0; display: flex; flex-direction: column; }
+.homeSpotifyConnect > span b { font-size: 24px; }
+.homeSpotifyConnect > span small { margin-top: 6px; color: #c9c9cc; }
+.homeSpotifyConnect > button { min-height: 50px; border: 1px solid #ff5262; border-radius: 25px; background: linear-gradient(#b90c1d, #630008); color: #fff; box-shadow: 0 0 17px rgba(255, 0, 30, 0.58); }
+
+.cockpitMediaGrid .cockpitRegion-topSecondary > .radio {
+  height: calc(100% - 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cockpitMediaGrid .cockpitRegion-topSecondary .radio > div:first-child { margin: 18px; }
+.cockpitMediaGrid .cockpitRegion-topSecondary .radio > div:first-child svg { width: 68px; height: 68px; }
+.cockpitMediaGrid .cockpitRegion-topSecondary .radio b { font-size: 42px; }
+.cockpitMediaSources { border-color: #ff3144; box-shadow: 0 0 14px rgba(255, 0, 30, 0.25); }
+.cockpitSourceRail {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.cockpitSourceRail button,
+.cockpitLibraryRail button {
+  min-height: 76px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(29, 29, 32, 0.98), rgba(7, 7, 8, 0.99));
+  color: #fff;
+  cursor: pointer;
+}
+.cockpitSourceRail button.chosen {
+  border-color: #2dff78;
+  box-shadow: 0 0 15px rgba(30, 215, 96, 0.68), inset 0 0 14px rgba(30, 215, 96, 0.08);
+}
+.cockpitLibraryRail {
+  height: calc(100% - 44px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 0 10px 10px;
+}
+.cockpitLibraryRail button {
+  min-height: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.cockpitLibraryRail button svg { width: 22px; height: 22px; }
+.cockpitSoundPanel { height: calc(100% - 44px); padding: 0 12px 8px; }
+.cockpitSoundPanel label { display: flex; justify-content: space-between; }
+.cockpitSoundPanel > input { width: 100%; accent-color: #ff182b; }
+.cockpitSoundPanel .eq { height: 103px; }
+.cockpitMediaGrid .cockpitRegion-lowerRight > .connect { height: calc(100% - 44px); }
+
+/* Spotify uses the same measured cockpit grid instead of an inner application shell. */
+.spotifyAppScreen {
+  width: 100%;
+  height: 679px;
+  display: block;
+  overflow: visible;
+}
+.spotifyCockpitGrid { height: 679px; }
+.spotifyCockpitNavigation {
+  z-index: 20;
+  padding: 10px 14px;
+  border-color: #ff3145;
+  background:
+    radial-gradient(circle at 72% 0%, rgba(128, 0, 18, 0.28), transparent 42%),
+    linear-gradient(180deg, rgba(18, 18, 20, 0.99), rgba(4, 4, 5, 0.99));
+  box-shadow: 0 0 16px rgba(255, 0, 30, 0.28), inset 0 0 22px rgba(255, 0, 30, 0.05);
+}
+.spotifyCockpitRail {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.spotifyCockpitRail button {
+  min-width: 0;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(30, 30, 33, 0.98), rgba(7, 7, 8, 0.99));
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.spotifyCockpitRail button svg { width: 27px; height: 27px; }
+.spotifyCockpitRail button.isActive {
+  border-color: #ff5c6b;
+  background: linear-gradient(180deg, #b40b1b, #5d0008);
+  box-shadow: 0 0 18px rgba(255, 0, 30, 0.68), inset 0 0 13px rgba(255, 255, 255, 0.14);
+}
+.spotifyCockpitRail .spotifyCockpitBack { border-color: rgba(255, 78, 94, 0.58); }
+
+.spotifyAppContent,
+.spotifyAppRouteSlot {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+.spotifyAppPlaybackError { z-index: 40; }
+.spotifyAppRouteSlot > .spotifyAppStatus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 316px;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 19px;
+  background: var(--spotify-cockpit-panel);
+}
+.spotifyAppAuthState {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 316px;
+  min-height: 0;
+  border: 1px solid rgba(255, 68, 85, 0.68);
+  border-radius: 19px;
+  background: var(--spotify-cockpit-panel);
+  box-shadow: var(--spotify-cockpit-glow);
+}
+
+.spotifyDashboardHome {
+  position: relative;
+  width: 100%;
+  height: 679px;
+  display: block;
+}
+.spotifyFeaturedPlayer,
+.spotifyDashboardPanel { position: absolute; margin: 0; }
+.spotifyFeaturedPlayer { left: 0; top: 0; width: 721px; height: 316px; }
+.spotifyPlaylistsPanel { left: 740px; top: 0; right: 0; height: 316px; }
+.spotifyTopPanel { left: 0; top: 489px; width: 500px; height: 190px; }
+.spotifyRecentPanel { left: 517px; top: 489px; right: 0; height: 190px; }
+.spotifyHomeWarning { position: absolute; z-index: 30; top: 8px; left: 50%; transform: translateX(-50%); }
+.spotifyFeaturedPlayer { grid-template-columns: 210px minmax(0, 1fr); padding: 16px 20px; }
+.spotifyFeaturedPlayer > .spotifyAppArtwork { max-height: 280px; }
+.spotifyDashboardPanel { padding: 9px 13px; }
+.spotifyTopTracks { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.spotifyTopTracks .spotifyCompactTrack:nth-child(n + 3) { display: none; }
+.spotifyRecentGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.spotifyRecentGrid .spotifyAppArtwork { max-height: 105px; }
+
+.spotifyAppSurface.is-collection > .spotifyAppSearch,
+.spotifyAppSurface.is-collection > .spotifyAppLibrary,
+.spotifyAppSurface.is-detail > .spotifyAppDetail {
+  position: relative;
+  width: 100%;
+  height: 679px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.spotifyAppSearchBox,
+.spotifyAppLibraryTabs {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  right: 0;
+}
+.spotifyAppSearchBox { height: 68px; }
+.spotifyAppSearchResults {
+  position: absolute;
+  left: 0;
+  top: 82px;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  padding-bottom: 10px;
+}
+.spotifyAppSearchResults .spotifyAppSection { background: rgba(8, 8, 9, 0.98); }
+.spotifyAppSearch > .spotifyAppStatus,
+.spotifyAppLibrary > .spotifyAppStatus {
+  position: absolute;
+  left: 0;
+  top: 82px;
+  right: 0;
+  height: 234px;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  background: var(--spotify-cockpit-panel);
+}
+.spotifyAppLibraryTabs {
+  height: 68px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 68, 85, 0.58);
+  border-radius: 17px;
+  background: var(--spotify-cockpit-panel);
+}
+.spotifyAppLibraryGrid,
+.spotifyAppLibraryTracks {
+  position: absolute;
+  left: 0;
+  top: 82px;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  background: var(--spotify-cockpit-panel);
+}
+.spotifyAppLibraryGrid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.spotifyAppLibraryTracks { align-content: start; }
+
+.spotifyAppDetailHero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 316px;
+  min-height: 0;
+  grid-template-columns: 245px minmax(0, 1fr);
+  align-items: center;
+  padding: 18px 24px;
+}
+.spotifyAppDetailArtwork { width: 230px; height: 230px; }
+.spotifyAppDetailBody,
+.spotifyAppDetailAlbums,
+.spotifyAppDetailColumns {
+  position: absolute;
+  left: 0;
+  top: 489px;
+  right: 0;
+  height: 190px;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+}
+.spotifyAppDetailColumns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; overflow: visible; }
+.spotifyAppDetailColumns .spotifyAppDetailBody,
+.spotifyAppDetailColumns .spotifyAppDetailAlbums { position: relative; inset: auto; height: 190px; }
+.spotifyAppDetailNotice { position: absolute; z-index: 25; left: 20%; right: 20%; top: 245px; }
+
+/* Every VORAX route reuses the Home cockpit geometry and interaction density. */
+.cockpitActionRail {
+  border-color: #ff3144;
+  box-shadow: 0 0 14px rgba(255, 0, 30, 0.25), inset 0 0 20px rgba(255, 0, 30, 0.05);
+}
+.cockpitIconRail,
+.cockpitDriveRail {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 16px;
+}
+.cockpitIconRail button,
+.cockpitDriveRail button,
+.cockpitOptionGrid button {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(30, 30, 33, 0.98), rgba(7, 7, 8, 0.99));
+  color: #fff;
+  cursor: pointer;
+}
+.cockpitIconRail button { min-height: 76px; flex-direction: column; }
+.cockpitIconRail button svg { width: 28px; height: 28px; }
+.cockpitDriveRail { grid-template-columns: repeat(3, 1fr); padding-inline: 210px; }
+.cockpitDriveRail button { font-size: 18px; }
+.cockpitDriveRail button.active {
+  border-color: #ff6573;
+  background: linear-gradient(180deg, #b40b1b, #5d0008);
+  box-shadow: 0 0 17px rgba(255, 0, 30, 0.7);
+}
+.cockpitStack,
+.cockpitCompactList,
+.cockpitSettingsPanel { height: calc(100% - 44px); padding: 0 12px 10px; overflow: hidden; }
+.cockpitStack .routeOpt { min-height: 72px; }
+.cockpitCompactList .row { min-height: 58px; }
+.cockpitStats,
+.cockpitStorage,
+.cockpitConsumption {
+  height: calc(100% - 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px 16px;
+}
+.cockpitStats strong,
+.cockpitStorage strong,
+.cockpitConsumption strong { font-size: 26px; }
+.cockpitStats span,
+.cockpitStorage span,
+.cockpitConsumption span { color: #c8c8cb; }
+.cockpitStats button,
+.cockpitStore button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid #ff4e60;
+  border-radius: 18px;
+  background: linear-gradient(#a70b1a, #500007);
+  color: #fff;
+}
+.cockpitOptionGrid {
+  height: calc(100% - 44px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  padding: 0 10px 10px;
+}
+.cockpitOptionGrid button { min-height: 56px; flex-direction: column; font-size: 13px; }
+.cockpitStore {
+  height: calc(100% - 44px);
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: 20px;
+  padding: 0 34px 18px;
+}
+.cockpitStore > div {
+  grid-row: 1 / 4;
+  width: 126px;
+  height: 126px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #e31b30, #550008);
+  box-shadow: 0 0 22px rgba(255, 0, 30, 0.45);
+  font-size: 48px;
+  font-weight: 900;
+}
+.cockpitStore h2,
+.cockpitStore p { margin: 0; }
+.cockpitAppsGrid .appGrid { height: calc(100% - 44px); grid-template-columns: repeat(3, 1fr); padding: 4px 10px 10px; }
+.cockpitAppsGrid .appGrid button { min-height: 96px; }
+.cockpitAppsGrid .cockpitRegion-lowerLeft .appGrid { grid-template-columns: repeat(4, 1fr); }
+.cockpitAppsGrid .cockpitRegion-lowerLeft .appGrid button { min-height: 126px; }
+.cockpitStorage .storage { width: 100%; }
+.cockpitDialer {
+  height: calc(100% - 44px);
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  grid-template-rows: 48px 1fr;
+  gap: 8px 18px;
+  padding: 0 22px 14px;
+}
+.cockpitDialer .number { grid-column: 1 / 3; }
+.cockpitDialer .keypad { grid-template-columns: repeat(6, 1fr); align-content: center; }
+.cockpitDialer .keypad button { width: 54px; height: 54px; }
+.cockpitDialer .call { align-self: center; min-height: 62px; }
+.cockpitDevice {
+  height: calc(100% - 44px);
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-content: center;
+  padding: 0 40px 30px;
+}
+.cockpitDevice > svg { grid-row: 1 / 4; width: 110px; height: 110px; color: #ff263a; }
+.cockpitDevice h2,
+.cockpitDevice p { margin: 2px 0; }
+.cockpitDevice strong { color: #35df65; }
+.cockpitVehicleHero {
+  height: calc(100% - 44px);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  align-items: center;
+  padding: 0 24px 22px;
+}
+.cockpitVehicleHero .carVisual { height: 190px; }
+.cockpitVehicleHero h2 { font-size: 28px; }
+.cockpitVehicleHero .green { display: flex; align-items: center; gap: 6px; }
+.cockpitMeters { height: calc(100% - 44px); padding: 0 14px 10px; }
+.cockpitMeters .meter { margin: 7px 0; }
+.cockpitConsumption strong { color: #ff263a; font-size: 34px; }
+.cockpitSettingsPanel > label,
+.cockpitSettingsPanel > .cockpitRangeLabel,
+.cockpitSoundPanel > label { min-height: 30px; align-items: center; }
+.cockpitSettingsPanel > .cockpitRangeLabel { display: flex; justify-content: space-between; }
+.cockpitSettingsPanel > input { width: 100%; accent-color: #ff182b; }
+.cockpitSettingsPanel .row { min-height: 62px; }
+.cockpitNavigationGrid .cockpitRegion-topPrimary .map { height: calc(100% - 44px); border-radius: 0 0 18px 18px; }
+
+/* Native page compositions measured from the supplied Vorax reference screens. */
+.voraxAppsPage,
+.voraxNavigationPage { position: relative; width: 100%; height: 679px; }
+.voraxAppsPage > .voraxPageHeader,
+.voraxNavigationPage > .voraxPageHeader { position: absolute; inset: 0 0 auto; height: 78px; }
+.voraxAppsPage .voraxSurface,
+.voraxNavigationPage .voraxSurface { position: absolute; }
+.appsFavoritesSurface { left: 7px; top: 92px; width: 1009px; height: 235px; }
+.appsInstalledSurface { left: 7px; top: 348px; width: 1009px; height: 331px; }
+.appsStoreSurface { left: 1030px; top: 92px; right: 7px; height: 316px; }
+.appsUpdatesSurface { left: 1030px; top: 422px; right: 7px; height: 92px; }
+.appsStorageSurface { left: 1030px; top: 528px; right: 7px; height: 140px; }
+.surfaceAction { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #555; border-radius: 14px; padding: 8px 16px; background: #151517; color: #fff; cursor: pointer; }
+.surfaceAction svg { width: 18px; height: 18px; }
+.appsFavoritesSurface .appGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); height: calc(100% - 48px); padding: 3px 16px 12px; }
+.appsInstalledSurface .appGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); height: calc(100% - 48px); padding: 3px 16px 12px; }
+.appsFavoritesSurface .appGrid button { min-height: 126px; }
+.appsInstalledSurface .appGrid button { min-height: 126px; }
+.appsStoreSurface .cockpitStore { height: calc(100% - 44px); grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; padding: 8px 18px 18px; text-align: center; }
+.appsStoreSurface .cockpitStore > div { grid-row: auto; justify-self: center; width: 150px; height: 120px; }
+.appsStoreSurface .cockpitStore button { width: 100%; }
+.appsUpdatesSurface .cockpitStats { height: calc(100% - 44px); flex-direction: row; align-items: center; gap: 14px; padding: 0 20px; }
+.appsUpdatesSurface .cockpitStats strong { font-size: 20px; }
+.appsUpdatesSurface .cockpitStats button { margin-left: auto; }
+.appsStorageSurface .cockpitStorage { height: calc(100% - 44px); justify-content: center; padding: 0 28px 10px; }
+.appsStorageSurface .cockpitStorage strong { font-size: 24px; }
+.navigationMapSurface { left: 7px; top: 85px; width: 955px; height: 449px; }
+.navigationRoutesSurface { left: 980px; top: 85px; right: 7px; height: 262px; }
+.navigationInstructionsSurface { left: 980px; top: 366px; right: 7px; height: 202px; }
+.navigationDestinationsSurface { left: 7px; top: 562px; right: 7px; height: 127px; }
+.navigationMapSurface .voraxSurfaceBody { padding: 0; }
+.navigationMapSurface .map { height: 100%; border-radius: 0 0 18px 18px; }
+.navigationRoutesSurface .cockpitStack,
+.navigationInstructionsSurface .cockpitStack { height: calc(100% - 45px); padding: 0 10px 10px; }
+.navigationRoutesSurface .routeOpt,
+.navigationInstructionsSurface .routeOpt { min-height: 59px; font-size: 15px; }
+.navigationDestinationsSurface .cockpitIconRail { grid-template-columns: repeat(8, minmax(0, 1fr)); padding: 10px 14px; }
+
+/* Positions in the fixed-size cockpit canvas. */
+.voraxPhonePage { position: relative; height: 100%; }
+.phoneDialerSurface { position: absolute; left: 2px; top: 89px; width: 418px; height: 580px; }
+.phoneDeviceSurface { position: absolute; left: 434px; top: 89px; width: 512px; height: 274px; }
+.phoneFavoritesSurface { position: absolute; left: 966px; top: 89px; width: 494px; height: 274px; }
+.phoneRecentSurface { position: absolute; left: 434px; top: 377px; width: 516px; height: 292px; }
+.phoneMessagesSurface { position: absolute; left: 966px; top: 377px; width: 494px; height: 292px; }
+.voraxVehiclePage { position: relative; height: 100%; }
+.vehicleOverviewSurface { position: absolute; left: 10px; top: 80px; width: 962px; height: 240px; }
+.vehicleStatusSurface { position: absolute; left: 987px; top: 80px; width: 474px; height: 240px; }
+.vehicleSensorsSurface { position: absolute; left: 10px; top: 330px; width: 358px; height: 234px; }
+.vehicleTiresSurface { position: absolute; left: 383px; top: 330px; width: 360px; height: 234px; }
+.vehicleConsumptionSurface { position: absolute; left: 758px; top: 330px; width: 321px; height: 234px; }
+.vehicleModesSurface { position: absolute; left: 1094px; top: 330px; width: 367px; height: 234px; }
+.vehicleControlsSurface { position: absolute; left: 10px; top: 574px; width: 698px; height: 133px; }
+.vehicleLightingSurface { position: absolute; left: 720px; top: 574px; width: 407px; height: 133px; }
+.vehicleMaintenanceSurface { position: absolute; left: 1140px; top: 574px; width: 321px; height: 133px; }
+.voraxSettingsPage { position: relative; height: 100%; }
+.settingsSystemSurface { position: absolute; left: 4px; top: 68px; width: 391px; height: 310px; }
+.settingsDisplaySurface { position: absolute; left: 407px; top: 68px; width: 395px; height: 310px; }
+.settingsAudioSurface { position: absolute; left: 815px; top: 68px; width: 645px; height: 310px; }
+.settingsConnectivitySurface { position: absolute; left: 4px; top: 390px; width: 357px; height: 298px; }
+.settingsVehicleSurface { position: absolute; left: 373px; top: 390px; width: 323px; height: 298px; }
+.settingsPersonalizationSurface { position: absolute; left: 710px; top: 390px; width: 380px; height: 298px; }
+.settingsSecuritySurface { position: absolute; left: 1103px; top: 390px; width: 357px; height: 170px; }
+.settingsUpdatesSurface { position: absolute; left: 1103px; top: 573px; width: 357px; height: 115px; }
+.cockpitHeader { border: 0; background: #030303; }
+.cockpitHeader .clock { font-size: 40px; }
+.cockpitHeader .clock span, .cockpitHeader .brand small { font-size: 25px; }
+.cockpitHeader .brand > b { font-size: 37px; }
+.cockpitBottomPlayer button.play, .homeSpotifyControls button.isPrimary { border-radius: 50%; }
+.cockpitBottomPlayer .miniArt, .homeSpotifyConnect > .spotifyAppArtwork { background: #260005 url('/cockpit/cover.webp') center / cover; border-radius: 10px; }
+.cockpitBottomPlayer .miniArt { font-size: 0; }
+.homeSpotifyConnect > .spotifyAppArtwork svg { display: none; }
+.appArtwork { width: 68px; height: 68px; object-fit: contain; border-radius: 12px; }
+.homeMapSurface .map, .navigationMapSurface .map { display: block; width: 100%; height: 100%; background: #03101d url('/cockpit/home-map.webp') center / 100% 100%; }
+.navigationMapSurface .map { background-image: url('/cockpit/route-map.webp'); }
+.navigationMapSurface .voraxSurfaceBody, .phoneDialerSurface .voraxSurfaceBody, .vehicleOverviewSurface .voraxSurfaceBody { height: 100%; }
+.appsStoreSurface .cockpitStore > div { background: url('/cockpit/store.webp') center / contain no-repeat; width: 100%; font-size: 0; border: 0; box-shadow: none; }
+.phoneDialerSurface .cockpitDialer { height: 100%; padding: 22px 18px; grid-template: 80px 1fr 65px / 1fr; }
+.phoneDialerSurface .number { grid-column: 1; }
+.phoneDialerSurface .keypad { grid-template: repeat(4,1fr) / repeat(3,1fr); gap: 10px; }
+.phoneDialerSurface .keypad button { width: 100%; height: 100%; border-radius: 17px; font-size: 32px; }
+.phoneDeviceSurface .cockpitDevice { height: 110px; padding: 10px 22px; grid-template-columns: 90px 1fr; }
+.phoneDeviceSurface .cockpitDevice > svg { width: 70px; height: 80px; }
+.phoneDeviceSurface .cockpitIconRail { height: 105px; }
+.vehicleOverviewSurface .cockpitVehicleHero { height: 100%; padding: 20px 30px; background: #070404 url('/cockpit/onix.webp') right center / auto 100% no-repeat; }
+.vehicleTiresSurface img, .settingsPersonalizationSurface img { width: 100%; height: auto; display: block; }
+.vehicleStatusSurface .row { min-height: 30px; height: 30px; }
+.voraxSettingsPage .voraxPageTabs { display: none; }
+.settingsPersonalizationSurface .cockpitIconRail { grid-template-columns: repeat(3,1fr); height: 144px; }
+.voraxSettingsPage .cockpitOptionGrid { grid-template-columns: repeat(2,1fr); }
+.vehicleControlsSurface .cockpitOptionGrid { display: flex; height: 80px; }
+.vehicleControlsSurface .cockpitOptionGrid button { flex: 1; }
+.cockpitContent { overflow: visible; }
+.vehicleModesSurface .cockpitDriveRail { height: 95px; padding: 8px 14px; }
+.vehicleModesSurface .cockpitDriveRail button { flex-direction: column; }
+.voraxSettingsPage .voraxPageHeader { display: block; }
+.voraxSettingsPage .voraxPageHeading p { width: max-content; }
+.phoneFavoritesSurface .row { min-height: 48px; height: 48px; }
+.voraxSettingsPage .cockpitIconRail button { min-height: 52px; }
+.voraxPageTabs button.isActive, .cockpitSidebar button.active { border-radius: 16px; }
+.mediaPlayerSurface .homeSpotifyConnect > .spotifyAppArtwork { background-image: url('/cockpit/cover.webp'); }
+.cockpitHeader { position: relative; z-index: 1; background: url('/cockpit/header.webp') top / 100% 95px no-repeat; }
+.cockpitHeader .clock, .cockpitHeader .status, .cockpitHeader .brand > * { opacity: 0; }
+.cockpitHeader .brand { background: transparent; }
+.cockpitNeonLine { border: 0; background: url('/cockpit/header.webp') bottom / 100% 95px no-repeat; }
+.cockpitNeonLine::before, .cockpitNeonLine::after, .cockpitNeonLine i { display: none; }
+.appsInstalledSurface .appGrid, .appsFavoritesSurface .appGrid { display: grid; grid-auto-flow: row; grid-auto-columns: auto; }
+.appsInstalledSurface .voraxSurfaceBody, .appsFavoritesSurface .voraxSurfaceBody { height: calc(100% - 48px); }
+.appsInstalledSurface .appGrid, .appsFavoritesSurface .appGrid { height: 100%; }
+.cockpitSidebar button { font-size: 21px; }
+.cockpitSidebar button svg { width: 45px; height: 45px; stroke-width: 1.6; }
+.cockpitBottomPlayer .track b { font-size: 27px; }
+.cockpitBottomPlayer .track small { font-size: 22px; }
+.cockpitBottomPlayer .transport svg { width: 36px; height: 36px; }
+.cockpitSourceRail button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.cockpitSourceRail img, .cockpitSourceRail svg { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
+
+.referenceFrame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1672px;
+  height: 941px;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--cockpit-scale));
+  background: black;
+}
+.referenceArtwork { display: block; width: 100%; height: 100%; pointer-events: none; }
+.referenceControl, .referenceRange, .referenceValue, .referenceLive { position: absolute; }
+.referenceControl {
+  display: grid; place-items: center; border: 0; padding: 0;
+  color: white; background: transparent; cursor: pointer; touch-action: manipulation;
+}
+.referenceControl:focus-visible, .referenceRange:focus-within { outline: 3px solid white; outline-offset: -4px; border-radius: 12px; }
+.referenceControl.changed, .referenceRange.changed, .referenceValue { color: white; background: linear-gradient(#20191b,#050505); border-radius: 12px; }
+.referenceControl.changed span { width: 100%; height: 100%; display: grid; place-items: center; font-size: 21px; }
+.referenceControl.changed .lit { background: linear-gradient(#ff2032,#720009); border-radius: inherit; }
+.referenceControl.changed:has(svg) { border-radius: 50%; background: radial-gradient(#b90817,#500004); }
+.referenceRange { display: flex; align-items: center; gap: 8px; padding: 0 6px; }
+.referenceRange input { width: 100%; opacity: 0; cursor: pointer; }
+.referenceRange.changed input { opacity: 1; accent-color: red; }
+.referenceValue { display: grid; place-items: center; font-size: 32px; }
+.referenceWake { position: absolute; inset: 0; width: 100%; background: black; border: 0; }
+.referenceLive { background: #090809; border-radius: 18px; overflow: hidden; }
