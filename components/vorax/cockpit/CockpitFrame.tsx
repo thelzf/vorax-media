@@ -23,7 +23,7 @@ export function CockpitFrame({
   return (
     <div className="cockpitStage">
       <main className={frame.className} style={style}>
-        <CockpitHeader onHome={() => dispatch({ type: 'navigate', page: 'home' })} />
+        <CockpitHeader spotify={activePage === 'spotify'} onHome={() => dispatch({ type: 'navigate', page: 'home' })} />
         <div className="cockpitNeonLine" aria-hidden="true"><i /><i /></div>
         <div className="cockpitBody">
           <CockpitSidebar activePage={frame.activePage} onNavigate={(page) => dispatch({ type: 'navigate', page })} />

@@ -1,10 +1,20 @@
-import { ArrowLeft, Heart, Home, Library, ListMusic, Search } from 'lucide-react';
+import { SpotifyLogo } from './SpotifyLogo';
+import {
+  ArrowLeft,
+  Heart,
+  Home,
+  Library,
+  ListMusic,
+  Podcast,
+  Search,
+} from 'lucide-react';
 
 const tabs = [
   ['home', 'Início', Home],
   ['search', 'Buscar', Search],
   ['library', 'Sua Biblioteca', Library],
   ['playlists', 'Playlists', ListMusic],
+  ['podcasts', 'Podcasts', Podcast],
   ['liked', 'Curtidas', Heart],
 ] as const;
 
@@ -18,10 +28,26 @@ export function SpotifyAppHeader({
   onSelectTab: (tab: string) => void;
 }) {
   return (
-    <nav className="spotifyCockpitRail" aria-label="Navegação do Spotify">
-      <button className="spotifyCockpitBack" onClick={onBack} aria-label="Voltar">
-        <ArrowLeft /><span>Voltar</span>
-      </button>
+    <>
+      <div className="catalogBrand">
+        <button
+          className="spotifyCockpitBack"
+          onClick={onBack}
+          aria-label="Voltar"
+        >
+          <ArrowLeft />
+        </button>
+        <SpotifyLogo />
+        <strong>Spotify</strong>
+        <button
+          className="catalogSearchShortcut"
+          onClick={() => onSelectTab('search')}
+        >
+          <Search />
+          Buscar músicas, artistas, playlists...
+        </button>
+      </div>
+      <nav className="spotifyCockpitRail" aria-label="Navegação do Spotify">
         {tabs.map(([tab, label, Icon]) => (
           <button
             key={tab}
@@ -32,6 +58,7 @@ export function SpotifyAppHeader({
             <span>{label}</span>
           </button>
         ))}
-    </nav>
+      </nav>
+    </>
   );
 }

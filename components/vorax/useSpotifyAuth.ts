@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   SPOTIFY_STATE_KEY,
   SPOTIFY_SCOPE_UPGRADE_KEY,
@@ -35,6 +35,9 @@ export function useSpotifyAuth() {
   const [needsAuthorization, setNeedsAuthorization] = useState(false);
   const [pendingRoute, setPendingRoute] = useState<unknown>(null);
 
+  const exchange = useRef<Promise<SpotifyToken> | null>(null);
+  const renewal = useRef<Promise<SpotifyToken> | null>(null);
+
   useEffect(() => {
     let active = true;
     const restore = async () => {
@@ -59,12 +62,17 @@ export function useSpotifyAuth() {
           if (!callback) {
             throw new Error('Não foi possível validar o retorno do Spotify.');
           }
-          const next = await exchangeSpotifyCode({
+          exchange.current ??= exchangeSpotifyCode({
             ...callback,
             redirectUri: getSpotifyRedirectUri(window.location.origin),
           });
+          const next = await exchange.current!;
+          if (!active) return;
           localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(next));
-          localStorage.setItem(SPOTIFY_SCOPE_VERSION_KEY, SPOTIFY_SCOPE_VERSION);
+          localStorage.setItem(
+            SPOTIFY_SCOPE_VERSION_KEY,
+            SPOTIFY_SCOPE_VERSION,
+          );
           localStorage.removeItem(SPOTIFY_SCOPE_UPGRADE_KEY);
           sessionStorage.removeItem(SPOTIFY_STATE_KEY);
           sessionStorage.removeItem(SPOTIFY_VERIFIER_KEY);
@@ -77,7 +85,8 @@ export function useSpotifyAuth() {
             setPendingRoute(returnRoute);
           }
         } catch (error) {
-          console.error('Falha ao conectar ao Spotify:', error);
+          if (!active) return;
+          setPendingRoute(consumeSpotifyReturnRoute(sessionStorage));
           if (active) {
             setError(
               error instanceof Error
@@ -116,7 +125,8 @@ export function useSpotifyAuth() {
         }
         const next = isSpotifyTokenValid(stored)
           ? stored
-          : await refreshSpotifyToken(stored);
+          : await (renewal.current ??= refreshSpotifyToken(stored));
+        if (!active) return;
         localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(next));
         if (active) setToken(next);
       } catch {
@@ -131,18 +141,57 @@ export function useSpotifyAuth() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    const timer = window.setTimeout(
+      async () => {
+        try {
+          const fresh = await refreshSpotifyToken(token);
+          if (!active) return;
+          localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(fresh));
+          setToken(fresh);
+        } catch {
+          if (!active) return;
+          localStorage.removeItem(SPOTIFY_TOKEN_KEY);
+          setToken(null);
+          setError(
+            'Não foi possível renovar a sessão. Conecte o Spotify novamente.',
+          );
+        }
+      },
+      Math.max(0, token.expiresAt - Date.now() - 60_000),
+    );
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [token]);
+
   const login = useCallback(async (returnRoute?: unknown) => {
     setError('');
-    if (returnRoute) saveSpotifyReturnRoute(returnRoute, sessionStorage);
-    const verifier = randomUrlSafeString(64);
-    const state = randomUrlSafeString(32);
-    const challenge = await createCodeChallenge(verifier);
-    const redirectUri = getSpotifyRedirectUri(window.location.origin);
-    sessionStorage.setItem(SPOTIFY_VERIFIER_KEY, verifier);
-    sessionStorage.setItem(SPOTIFY_STATE_KEY, state);
-    window.location.assign(
-      buildSpotifyAuthorizeUrl({ redirectUri, challenge, state }),
-    );
+    try {
+      if (!window.isSecureContext)
+        throw new Error(
+          'Abra a central por HTTPS ou pelo endereço local 127.0.0.1 para conectar o Spotify.',
+        );
+      if (returnRoute) saveSpotifyReturnRoute(returnRoute, sessionStorage);
+      const verifier = randomUrlSafeString(64);
+      const state = randomUrlSafeString(32);
+      const challenge = await createCodeChallenge(verifier);
+      const redirectUri = getSpotifyRedirectUri(window.location.origin);
+      sessionStorage.setItem(SPOTIFY_VERIFIER_KEY, verifier);
+      sessionStorage.setItem(SPOTIFY_STATE_KEY, state);
+      window.location.assign(
+        buildSpotifyAuthorizeUrl({ redirectUri, challenge, state }),
+      );
+    } catch (failure) {
+      setError(
+        failure instanceof Error
+          ? failure.message
+          : 'Não foi possível iniciar a conexão.',
+      );
+    }
   }, []);
 
   const logout = useCallback(() => {
@@ -155,13 +204,16 @@ export function useSpotifyAuth() {
     setError('');
   }, []);
 
-  const invalidateSession = useCallback((message = 'Sua sessão do Spotify expirou. Conecte novamente.') => {
-    localStorage.removeItem(SPOTIFY_TOKEN_KEY);
-    localStorage.removeItem(SPOTIFY_SCOPE_VERSION_KEY);
-    setToken(null);
-    setNeedsAuthorization(false);
-    setError(message);
-  }, []);
+  const invalidateSession = useCallback(
+    (message = 'Sua sessão do Spotify expirou. Conecte novamente.') => {
+      localStorage.removeItem(SPOTIFY_TOKEN_KEY);
+      localStorage.removeItem(SPOTIFY_SCOPE_VERSION_KEY);
+      setToken(null);
+      setNeedsAuthorization(false);
+      setError(message);
+    },
+    [],
+  );
 
   return {
     token,

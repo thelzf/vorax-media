@@ -19,7 +19,7 @@ export function CockpitSidebar({
 }) {
   const selected = activePage === 'spotify' ? 'media' : activePage;
   return (
-    <nav className="cockpitSidebar" aria-label="Menu principal">
+    <nav className="cockpitSidebar" style={{ backgroundImage: `url("/cockpit/menu-${selected}.webp")` }} aria-label="Menu principal">
       {destinations.map(([id, label, Icon]) => (
         <button
           key={id}

@@ -71,6 +71,10 @@ export function useSpotifyPlayer(
   token: SpotifyToken | null,
   { onUnauthorized }: { onUnauthorized?: (message?: string) => void } = {},
 ) {
+  const [attempt, retry] = useState(0);
+  const tokenRef = useRef(token);
+  useEffect(() => { tokenRef.current = token; }, [token]);
+  const connected = Boolean(token);
   const playerRef = useRef<SpotifyPlayerInstance | null>(null);
   const [deviceId, setDeviceId] = useState('');
   const [status, setStatus] = useState<
@@ -87,6 +91,7 @@ export function useSpotifyPlayer(
 
   const api = useCallback(
     async (path: string, init: RequestInit = {}) => {
+      const token = tokenRef.current;
       if (!token) throw new Error('Spotify não conectado');
       const headers = new Headers(init.headers);
       headers.set('Authorization', `Bearer ${token.accessToken}`);
@@ -104,7 +109,7 @@ export function useSpotifyPlayer(
       }
       return response;
     },
-    [onUnauthorized, token],
+    [onUnauthorized],
   );
 
   const reportPlaybackError = useCallback((playbackError: unknown) => {
@@ -130,7 +135,10 @@ export function useSpotifyPlayer(
   }, []);
 
   useEffect(() => {
-    if (!token) {
+    if (!connected) {
+      setDeviceId('');
+      setStatus('disconnected');
+      setTrack(EMPTY_TRACK);
       return;
     }
     let active = true;
@@ -143,7 +151,7 @@ export function useSpotifyPlayer(
         volume: 0.7,
         enableMediaSession: true,
         getOAuthToken: (callback: (value: string) => void) =>
-          callback(token.accessToken),
+          callback(tokenRef.current?.accessToken ?? ''),
       });
       playerRef.current = player;
 
@@ -154,23 +162,29 @@ export function useSpotifyPlayer(
           setDeviceId(device_id);
           setStatus('ready');
           try {
+            await api('/me/player', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ device_ids: [device_id] }),
+            });
             const playbackResponse = await api(
               '/me/player/currently-playing',
             );
             if (playbackResponse.status !== 204) {
               applyPlayback(await playbackResponse.json());
             }
-            await api('/me/player', {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ device_ids: [device_id], play: false }),
-            });
+
           } catch (transferError) {
             reportPlaybackError(transferError);
           }
         },
       );
-      player.addListener('not_ready', () => active && setStatus('connecting'));
+      player.addListener('not_ready', () => {
+        if (!active) return;
+        setDeviceId('');
+        setStatus('connecting');
+        setError('O dispositivo Spotify ficou indisponível. Reconecte o player.');
+      });
       player.addListener('autoplay_failed', () => {
         if (!active) return;
         setError('O navegador bloqueou o áudio. Toque novamente em reproduzir.');
@@ -186,7 +200,7 @@ export function useSpotifyPlayer(
           if (!active) return;
           setError(message);
           setErrorKind('generic');
-          setStatus('error');
+          if (event !== 'playback_error') setStatus('error');
         });
       }
       player.addListener(
@@ -220,6 +234,10 @@ export function useSpotifyPlayer(
         setError('O Web Playback SDK não conseguiu conectar.');
         setErrorKind('generic');
         setStatus('error');
+      }).catch(() => {
+        if (!active) return;
+        setError('Falha na conexão com o dispositivo Spotify.');
+        setStatus('error');
       });
     };
 
@@ -232,6 +250,7 @@ export function useSpotifyPlayer(
         script.async = true;
         script.dataset.voraxSpotify = 'true';
         script.onerror = () => {
+          script.remove();
           if (!active) return;
           setError('Não foi possível carregar o player do Spotify.');
           setErrorKind('generic');
@@ -246,7 +265,7 @@ export function useSpotifyPlayer(
       playerRef.current?.disconnect();
       playerRef.current = null;
     };
-  }, [api, applyPlayback, reportPlaybackError, token]);
+  }, [api, applyPlayback, reportPlaybackError, connected, attempt]);
 
   useEffect(() => {
     if (paused || status !== 'ready') return;
@@ -389,6 +408,7 @@ export function useSpotifyPlayer(
   }, [clearPlaybackError, reportPlaybackError]);
 
   return {
+    reconnect: () => { clearPlaybackError(); retry(value => value + 1); },
     deviceId,
     canPlay: spotifyCanControlDevice(status, deviceId),
     status,

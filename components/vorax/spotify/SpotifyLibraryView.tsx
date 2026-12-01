@@ -27,14 +27,14 @@ export function SpotifyLibraryView({
   player: ReturnType<typeof useSpotifyPlayer>;
   dispatch: (action: Record<string, unknown>) => void;
   onReconnect: () => void;
-  initialKind?: 'playlists' | 'liked' | 'albums';
+  initialKind?: 'playlists' | 'liked' | 'albums' | 'podcasts';
   lockKind?: boolean;
 }) {
-  const [selectedKind, setKind] = useState<'playlists' | 'liked' | 'albums'>(initialKind);
+  const [selectedKind, setKind] = useState<'playlists' | 'liked' | 'albums' | 'podcasts'>(initialKind);
   const kind = lockKind ? initialKind : selectedKind;
   const { loadLibrary } = catalog;
   useEffect(() => { void loadLibrary(kind); }, [kind]);
-  const open = (item: any) => dispatch({
+  const open = (item: any) => kind === 'podcasts' ? window.open('https://open.spotify.com/show/'+encodeURIComponent(item.id),'_blank','noopener,noreferrer') : dispatch({
     type: 'spotifyOpen',
     route: { kind: kind === 'playlists' ? 'playlist' : 'album', id: item.id },
   });

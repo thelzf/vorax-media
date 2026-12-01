@@ -14,11 +14,11 @@ import { SpotifyPlaylistView } from './SpotifyPlaylistView';
 import { SpotifyArtistView } from './SpotifyArtistView';
 import { SpotifyAlbumView } from './SpotifyAlbumView';
 import { SpotifyBrandIcon } from './SpotifyBrandIcon';
-import { CockpitGrid } from '../cockpit/CockpitGrid';
-import { CockpitPanel } from '../cockpit/CockpitPanel';
+
+
 
 type SpotifyRoute =
-  | { kind: 'root'; tab: 'home' | 'search' | 'library' | 'playlists' | 'liked' }
+  | { kind: 'root'; tab: 'home' | 'search' | 'library' | 'playlists' | 'podcasts' | 'liked' }
   | { kind: 'playlist' | 'artist' | 'album'; id: string };
 type SpotifyScreenState = {
   spotifyRoute: SpotifyRoute;
@@ -61,15 +61,15 @@ export function SpotifyAppScreen({
 
   return (
     <section className="spotifyAppScreen" aria-label="Aplicativo Spotify">
-      <CockpitGrid className="spotifyCockpitGrid">
-        <CockpitPanel region="middleRail" className="spotifyCockpitNavigation">
+      <div className="catalogLayout">
+        <header>
           <SpotifyAppHeader
             activeTab={activeTab}
             onBack={() => dispatch({ type: 'spotifyBack' })}
             onSelectTab={(tab) => dispatch({ type: 'spotifySelectTab', tab })}
           />
-        </CockpitPanel>
-        <main className="spotifyAppContent">
+        </header>
+        <div className="catalogBody">
         {mode === 'loading' && (
           <output className="spotifyAppAuthState">
             <Music2 />
@@ -101,6 +101,8 @@ export function SpotifyAppScreen({
               <div className="spotifyAppPlaybackError" role="alert">
                 <AlertTriangle />
                 <span><b>Não foi possível concluir o comando.</b>{player.error}</span>
+                <button onClick={player.reconnect}>Reconectar player</button>
+                <button onClick={authorize}>Autorizar conta</button>
                 <button onClick={player.clearError} aria-label="Fechar aviso do Spotify"><X /></button>
               </div>
             )}
@@ -119,6 +121,7 @@ export function SpotifyAppScreen({
             {state.spotifyRoute.kind === 'root' && state.spotifyRoute.tab === 'liked' && (
               <SpotifyLibraryView initialKind="liked" lockKind catalog={catalog} player={player} dispatch={dispatch} onReconnect={authorize} />
             )}
+            {activeTab === 'podcasts' && <SpotifyLibraryView initialKind="podcasts" lockKind catalog={catalog} player={player} dispatch={dispatch} onReconnect={authorize} />}
             {state.spotifyRoute.kind === 'playlist' && (
               <SpotifyPlaylistView id={state.spotifyRoute.id} catalog={catalog} player={player} onReconnect={authorize} />
             )}
@@ -130,8 +133,8 @@ export function SpotifyAppScreen({
             )}
           </div>
         )}
-        </main>
-      </CockpitGrid>
+        </div>
+      </div>
     </section>
   );
 }

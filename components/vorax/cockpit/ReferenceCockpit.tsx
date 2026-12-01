@@ -79,11 +79,7 @@ export function ReferenceCockpit({ state, dispatch, scale, number, setNumber, no
       {group(['CarPlay','Bluetooth','Android Auto','Tela Espelhada'],[1196,595,458,185],2,notify)}
       {click('Ajustar som',[715,595,457,183],()=>navigate('media'))}
     </>}
-    {(page === 'home' || page === 'media') && (livePlayer ?
-      <div className="referenceLive" style={position(page==='home'?[194,104,721,317]:[204,214,649,290])}>{livePlayer}</div> :
-      <>{click('Abrir Spotify',page==='home'?[228,116,203,258]:[222,224,206,251],spotify)}
-      {playing(page==='home'?[631,317,75,76]:[600,414,75,76])}
-      {click('Controles do Spotify',page==='home'?[448,176,444,140]:[445,275,385,135],spotify)}</>)}
+    {page === 'media' && <div className="referenceLive" style={position([204,214,649,290])}>{livePlayer}</div>}
     {page === 'media' && <>
       {radio([884,436,301,42],[998,299,171,60])}
       {group(['Spotify','Apple Music','YouTube Music','Deezer','Bluetooth','USB','AUX'],[222,557,1001,90],7,openApp)}

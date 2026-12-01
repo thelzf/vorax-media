@@ -216,7 +216,7 @@ export function useSpotifyCatalog(
   );
 
   const loadLibrary = useCallback(
-    async (kind: 'playlists' | 'liked' | 'albums', append = false) => {
+    async (kind: 'playlists' | 'liked' | 'albums' | 'podcasts', append = false) => {
       const sameKind = library.kind === kind;
       const nextPath = append && sameKind ? library.next : null;
       if (append && !nextPath) return;
@@ -235,11 +235,13 @@ export function useSpotifyCatalog(
       const firstPaths = {
         playlists: '/me/playlists?limit=20',
         liked: '/me/tracks?limit=20',
+        podcasts: '/me/shows?limit=20',
         albums: '/me/albums?limit=20',
       };
       const normalizers = {
         playlists: normalizePlaylist,
         liked: (item: any) => normalizeTrack(item?.track || item?.item),
+        podcasts: (item: any) => normalizeAlbum(item?.show),
         albums: (item: any) => normalizeAlbum(item?.album || item?.item),
       };
       try {
@@ -443,7 +445,7 @@ export function useSpotifyCatalog(
     if (command.name === 'search') searchFor(firstArg);
     if (command.name === 'library') {
       void loadLibrary(
-        command.args[0] as 'playlists' | 'liked' | 'albums',
+        command.args[0] as 'playlists' | 'liked' | 'albums' | 'podcasts',
         Boolean(command.args[1]),
       );
     }

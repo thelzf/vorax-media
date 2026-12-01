@@ -4300,3 +4300,144 @@ footer input {
 .referenceValue { display: grid; place-items: center; font-size: 32px; }
 .referenceWake { position: absolute; inset: 0; width: 100%; background: black; border: 0; }
 .referenceLive { background: #090809; border-radius: 18px; overflow: hidden; }
+
+.spotifyDeck {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 70% 43%, #48050b 0, transparent 40%),
+    linear-gradient(133deg, transparent 60%, #250b10 69%, transparent 70%),
+    linear-gradient(155deg,#0b0809,#13090c 57%,#070708 80%);
+  color: #fff;
+  font-family: 'Arial Narrow', 'Liberation Sans Narrow', sans-serif;
+}
+.spotifyDeck > *, .deckTimeline input, .deckTransport button { position: absolute; }
+.spotifyDeck .deckOpen { inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0; background: transparent; }
+.deckBrand, .deckCover, .deckTrack, .deckTimeline, .deckTransport { pointer-events: none; }
+.deckBrand { left: 5.2%; top: 4.5%; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+.deckBrand svg { width: 44px; height: 44px; }
+.spotifyTileLogo { display: grid; place-items: center; height: 68px; width: 68px; }
+.spotifyTileLogo svg { width: 60px; height: 60px; }
+.spotifyDeck .deckCover { left: 5.2%; top: 24%; width: 28%; height: 62%; object-fit: cover; border-radius: 13px; border: 1px solid #af2530; }
+.deckTrack { left: 36%; top: 26%; right: 13%; display: grid; gap: 2px; }
+.deckTrack > * { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.deckTrack strong { font-size: 30px; line-height: 1.18; }
+.deckTrack span { font-size: 24px; }
+.spotifyDeck button, .deckTimeline input { touch-action: manipulation; }
+.spotifyDeck .deckHeart, .deckTransport button { display: grid; place-items: center; color: white; border: 0; background: transparent; cursor: pointer; }
+.spotifyDeck .deckHeart { top: 23%; right: 2.4%; width: 68px; height: 68px; color: #ff2038; }
+.deckHeart svg { width: 38px; height: 38px; }
+.deckHeart[aria-pressed=true] svg { fill: currentColor; }
+.deckTimeline { left: 36%; right: 4.4%; top: 49%; height: 19%; }
+.deckTimeline input { top: -8px; left: 0; margin: 0; width: 100%; height: 52px; appearance: none; pointer-events: auto; background: transparent; cursor: pointer; }
+.deckTimeline input::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg,#ff2035 var(--played),#353235 var(--played)); }
+.deckTimeline input::-webkit-slider-thumb { appearance: none; margin-top: -4px; width: 16px; height: 16px; border: 2px solid white; border-radius: 50%; background: red; box-shadow: 0 0 9px red; }
+.deckTimeline input::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg,#ff2035 var(--played),#353235 var(--played)); }
+.deckTimeline div { display: flex; justify-content: space-between; margin-top: 31px; font-size: 21px; }
+.deckTransport { left: 36%; right: 4.4%; bottom: 8%; height: 25%; display: flex; justify-content: space-between; align-items: center; }
+.deckTransport button { position: relative; width: 16%; height: 100%; pointer-events: auto; }
+.deckTransport svg { width: 34px; height: 34px; }
+.deckTransport .deckPrimary { width: auto; height: 94%; aspect-ratio: 1; border: 2px solid #ffb5ab; border-radius: 50%; background: radial-gradient(#270408 30%,#730009 82%); box-shadow: inset 0 0 13px #e90911,0 0 15px #ff1426; }
+.deckTransport button[aria-pressed=true] { color: #ff3243; }
+.spotifyDeck button:focus-visible, .deckTimeline input:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.spotifyDeck button:disabled { opacity: .5; cursor: default; }
+.spotifyDeck { background: #100709 url('/cockpit/player-wave.webp') center / 100% 100% no-repeat; }
+.cockpitBottomPlayer { grid-template-columns: 310px 480px minmax(250px,1fr) 96px 96px; }
+.cockpitBottomPlayer .cockpitWake { position: absolute; inset: 0; z-index: 20; width: 100%; height: 100%; border-radius: 0; background: black; }
+.displayModes, .gearOptions, .lightingOptions { display: flex; gap: 8px; padding: 8px; }
+.displayModes button, .gearOptions button, .lightingOptions button { flex: 1; min-height: 48px; background: #18171a; border-radius: 12px; color: white; }
+.displayModes [aria-pressed=true], .gearOptions [aria-pressed=true] { background: #a00818; }
+.cockpitSidebar {
+  margin: -11px -14px -21px -12px;
+  padding: 5px 13px;
+  border: 0;
+  border-radius: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+.cockpitSidebar button, .cockpitSidebar button.active {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.cockpitSidebar button > * { opacity: 0; }
+.homeSoundOpen { width: 100%; height: 100%; display: block; border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; }
+
+.voraxHomePage .voraxSurface { background: linear-gradient(152deg,#171315 0%,#080708 22%,#050506 74%,#151112); border-color: #54494a; }
+.voraxHomePage .homeAppsSurface { left: 3px; right: -3px; border: 1px solid #a53432; box-shadow: inset 2px 0 12px #7c120a, inset -2px -2px 3px #390908; background: linear-gradient(170deg,#29090a,#060405 19%,#080606 84%,#23070a); }
+.homeAppTiles, .homeConnectionTiles { display: grid; height: 100%; }
+.homeAppTiles { grid-template-columns: repeat(8,minmax(0,1fr)); gap: 12px; padding: 12px 9px 14px 30px; }
+.homeConnectionTiles { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 7px 12px; padding: 2px 8px 12px 10px; }
+.homeAppTiles button, .homeConnectionTiles button { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 18px; background: transparent; overflow: hidden; cursor: pointer; }
+.homeAppTiles img, .homeConnectionTiles img, .homeSoundOpen img { width: 100%; height: 100%; display: block; }
+.homeConnectivitySurface .voraxSurfaceBody { height: 100%; }
+.voraxHomePage .voraxSurfaceHeader { height: 49px; padding-inline: 30px 14px; }
+.voraxHomePage .voraxSurfaceHeader h2 { gap: 19px; font: bold 25px 'Liberation Sans Narrow',sans-serif; }
+.homePresetName { color: #ddd; font: 18px 'Liberation Sans Narrow',sans-serif; }
+.homeSoundSurface .voraxSurfaceBody { height: calc(100% - 49px); }
+.homeSoundOpen { padding: 0 3px 3px; }
+.homeTuner { height: 100%; padding: 0 12px 12px 27px; display: grid; grid-template-rows: 1fr 44px; font-family: 'Liberation Sans Narrow',sans-serif; }
+.homeTunerDial { display: grid; grid-template-columns: 94px 64px 1fr 47px; align-items: center; position: relative; }
+.homeTunerDial img { width: 87px; }
+.homeTunerDial output { font-size: 38px; font-weight: 700; background: url('/cockpit/home/spectrum.webp') right center / auto 57px no-repeat; }
+.homeTunerDial small { font-size: 20px; }
+.homeTunerDial button, .homePresets button { cursor: pointer; display: grid; place-items: center; color: white; }
+.homeTunerDial button { background: transparent; border: 0; height: 68px; }
+.homeTunerDial button svg { fill: white; width: 30px; height: 30px; }
+.homePresets { display: grid; grid-template-columns: 1.2fr repeat(4,1fr) .85fr; gap: 10px; }
+.homePresets button { background: linear-gradient(155deg,#282427,#0a090a 55%,#151012); border: 1px solid #534b4e; border-radius: 12px; font-size: 18px; }
+.homePresets button[aria-pressed=true] { border-color: #ffb1a5; background: radial-gradient(#570003,#940409); box-shadow: inset 0 0 7px red,0 0 11px #c11113; }
+.spotifyDeck { background: linear-gradient(0deg,#090709 1%,transparent 60%), linear-gradient(0deg,#13080bcf,#14060985), url('/cockpit/player-wave.webp') center 32% / 100% 68% no-repeat,#0c080a; }
+.cockpitBottomPlayer { margin-top: -16px; padding: 25px 34px 14px 76px; border: 0; border-radius: 0; box-shadow: none; background: url('/cockpit/home/bezel.webp') center / 100% 100%; grid-template-columns: 320px 450px minmax(0,1fr) 105px 99px; gap: 17px; font-family: 'Liberation Sans Narrow',sans-serif; }
+.cockpitBottomPlayer .track { min-width: 0; }
+.cockpitBottomPlayer .track > .spotifyAppArtwork { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; flex: none; }
+.cockpitBottomPlayer .transport button { background: transparent; }
+.cockpitBottomPlayer .transport svg { fill: currentColor; width: 33px; height: 33px; }
+.cockpitBottomPlayer .transport .play { width: 72px; height: 72px; border: 1px solid #f94837; background: radial-gradient(#660304,#3d0001 57%,#7b0607); box-shadow: 0 0 20px #ae1214; }
+.cockpitBottomPlayer .transport .play svg { width: 42px; height: 42px; }
+.cockpitBottomPlayer label { justify-self: end; width: 396px; margin-right: 16px; gap: 18px; font-size: 28px; }
+.cockpitBottomPlayer label input { min-width: 0; height: 52px; appearance: none; background: transparent; }
+.cockpitBottomPlayer label input::-webkit-slider-runnable-track { height: 13px; border-radius: 9px; background: linear-gradient(to right,#ff1827 var(--volume),#29272a var(--volume)); }
+.cockpitBottomPlayer label input::-webkit-slider-thumb { appearance: none; width: 27px; height: 27px; margin-top: -7px; border: 4px solid white; background: #bd0c14; border-radius: 50%; box-shadow: 0 0 12px #fe6666; }
+.cockpitBottomPlayer .footerSettings,.cockpitBottomPlayer .footerPower { height: 74px; border: 0; background: transparent center / contain no-repeat; }
+.cockpitBottomPlayer .footerSettings { background-image: url('/cockpit/home/settings.webp'); }
+.cockpitBottomPlayer .footerPower { background-image: url('/cockpit/home/power.webp'); }
+
+.spotifyDeck .deckCover { border: 2px solid color-mix(in srgb,var(--cover-accent,#696569) 76%,white); box-shadow: 0 0 11px color-mix(in srgb,var(--cover-accent,#696569) 45%,transparent); }
+.catalogLayout { height: 100%; display: grid; grid-template-rows: 153px minmax(0,1fr); gap: 14px; }
+.catalogLayout > header,.catalogShelves section { border: 1px solid #594147; border-radius: 19px; background: radial-gradient(ellipse at 30% 0%,#28090f,transparent 65%),linear-gradient(155deg,#181416,#060506 65%); }
+.catalogLayout > header { padding: 12px 18px; }
+.catalogBrand { display:flex; align-items:center; gap:16px; height:58px; font-size:32px; }
+.catalogBrand > svg { width:52px; height:52px; }
+.catalogBrand button,.catalogShelves button { cursor:pointer; color:white; }
+.catalogBrand button { display:flex; align-items:center; justify-content:center; min-height:52px; min-width:52px; border-radius:15px; border:1px solid #514549; background:linear-gradient(#1c191a,#070707); }
+.catalogBrand .catalogSearchShortcut { margin-left:auto; width:40%; justify-content:flex-start; gap:12px; padding-inline:18px; font-size:20px; }
+.catalogLayout .spotifyCockpitRail { height:60px; margin-top:10px; }
+.catalogLayout .spotifyCockpitRail button { min-height:54px; flex-direction:row; gap:14px; font-size:20px; }
+.catalogBody { position:relative; min-height:0; }
+.catalogBody .spotifyAppRouteSlot { overflow:auto; }
+.catalogBody .spotifyAppSurface.is-collection > div,.catalogBody .spotifyAppSurface.is-detail > div { height:100%; }
+.catalogBody .spotifyAppDetailBody,.catalogBody .spotifyAppDetailAlbums,.catalogBody .spotifyAppDetailColumns { top:230px; height:calc(100% - 230px); }
+.catalogBody .spotifyAppDetailHero { height:220px; }
+.catalogBody .spotifyAppDetailArtwork { width:190px; height:190px; }
+.catalogShelves { display:grid; gap:14px; padding-bottom:4px; }
+.catalogShelves section { padding:13px 20px; }
+.catalogShelves header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.catalogShelves h2 { display:flex; align-items:center; gap:10px; margin:0; font-size:24px; }
+.catalogShelves header button { background:transparent; border:0; min-height:42px; }
+.catalogCards { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:18px; }
+.catalogCards button { display:grid; justify-items:center; gap:4px; min-width:0; padding:0; background:transparent; border:0; }
+.catalogCards .spotifyAppArtwork { width:100%; height:135px; object-fit:cover; border-radius:14px; }
+.catalogCards b,.catalogCards small { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.catalogPlaylistCards button { align-content:center; min-height:119px; gap:8px; padding:6px; border:1px solid #51454a; border-radius:14px; background:linear-gradient(145deg,#2c202c,#090709 70%); }
+.catalogPlaylistCards button:first-child { background:linear-gradient(135deg,#7f0925,#440275 70%,#130a31); }
+.catalogPlaylistCards svg { width:34px;height:34px; }
+.catalogBody .spotifyAppPlaybackError { position:relative; inset:auto; transform:none; width:100%; }
+.spotifyHeaderSubtitle { position:absolute; left:50%; transform:translateX(-50%); bottom:2px; width:280px; text-align:center; background:#030202; font:italic 26px 'Liberation Sans Narrow',sans-serif; }
+.cockpitBottomPlayer .transport [aria-pressed] svg { fill:none; }
+.cockpitBottomPlayer .transport [aria-pressed=true] { color:#ff293a; }
