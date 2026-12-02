@@ -10,7 +10,7 @@ import {
   activateSpotifyPlayback,
   buildSpotifyFavoriteCommand,
 } from '../../lib/spotify-player.mjs';
-import { spotifyApiError } from '../../lib/spotify-catalog.mjs';
+import { spotifyApiResponse } from '../../lib/spotify-api.mjs';
 import type { SpotifyToken } from './useSpotifyAuth';
 
 declare global {
@@ -69,11 +69,9 @@ const EMPTY_TRACK: SpotifyNowPlaying = {
 
 export function useSpotifyPlayer(
   token: SpotifyToken | null,
-  { onUnauthorized }: { onUnauthorized?: (message?: string) => void } = {},
+  getAccessToken: (rejected?: string) => Promise<string>,
 ) {
   const [attempt, retry] = useState(0);
-  const tokenRef = useRef(token);
-  useEffect(() => { tokenRef.current = token; }, [token]);
   const connected = Boolean(token);
   const playerRef = useRef<SpotifyPlayerInstance | null>(null);
   const [deviceId, setDeviceId] = useState('');
@@ -90,26 +88,8 @@ export function useSpotifyPlayer(
   const [favorite, setFavorite] = useState(false);
 
   const api = useCallback(
-    async (path: string, init: RequestInit = {}) => {
-      const token = tokenRef.current;
-      if (!token) throw new Error('Spotify não conectado');
-      const headers = new Headers(init.headers);
-      headers.set('Authorization', `Bearer ${token.accessToken}`);
-      const response = await fetch(`https://api.spotify.com/v1${path}`, {
-        ...init,
-        headers,
-      });
-      if (!response.ok && response.status !== 204) {
-        const classified = spotifyApiError(
-          response.status,
-          Number(response.headers.get('Retry-After') || 0),
-        );
-        if (classified.kind === 'reconnect') onUnauthorized?.(classified.message);
-        throw Object.assign(new Error(classified.message), classified);
-      }
-      return response;
-    },
-    [onUnauthorized],
+    (path: string, init: RequestInit = {}) => spotifyApiResponse({path, init, getAccessToken}),
+    [getAccessToken],
   );
 
   const reportPlaybackError = useCallback((playbackError: unknown) => {
@@ -151,7 +131,7 @@ export function useSpotifyPlayer(
         volume: 0.7,
         enableMediaSession: true,
         getOAuthToken: (callback: (value: string) => void) =>
-          callback(tokenRef.current?.accessToken ?? ''),
+          void getAccessToken().then(callback).catch(() => { if (active) setError('Não foi possível conectar o player. Tente novamente.'); }),
       });
       playerRef.current = player;
 
@@ -265,7 +245,7 @@ export function useSpotifyPlayer(
       playerRef.current?.disconnect();
       playerRef.current = null;
     };
-  }, [api, applyPlayback, reportPlaybackError, connected, attempt]);
+  }, [api, applyPlayback, reportPlaybackError, connected, attempt, getAccessToken]);
 
   useEffect(() => {
     if (paused || status !== 'ready') return;

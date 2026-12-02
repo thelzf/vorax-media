@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { spotifyDetailPlayTarget } from '../../../lib/spotify-catalog.mjs';
 import type { useSpotifyCatalog } from '../useSpotifyCatalog';
 import type { useSpotifyPlayer } from '../useSpotifyPlayer';
-import { SpotifyArtwork } from './SpotifyArtwork';
+import { PlaylistArtwork } from './PlaylistArtwork';
 import { SpotifyStatusPanel } from './SpotifyStatusPanel';
 import { SpotifyTrackRow } from './SpotifyTrackRow';
 
@@ -44,7 +44,7 @@ export function SpotifyPlaylistView({
   return (
     <article className="spotifyAppDetail spotifyAppPlaylistDetail">
       <header className="spotifyAppDetailHero">
-        <SpotifyArtwork src={entity.image} alt={entity.name} className="spotifyAppDetailArtwork" />
+        <PlaylistArtwork src={entity.image} name={entity.name} className="spotifyAppDetailArtwork" />
         <div className="spotifyAppDetailHeroCopy">
           <span className="spotifyAppDetailEyebrow"><ListMusic /> Playlist</span>
           <h1>{entity.name}</h1>

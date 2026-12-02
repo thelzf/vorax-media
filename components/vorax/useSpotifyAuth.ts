@@ -36,7 +36,58 @@ export function useSpotifyAuth() {
   const [pendingRoute, setPendingRoute] = useState<unknown>(null);
 
   const exchange = useRef<Promise<SpotifyToken> | null>(null);
-  const renewal = useRef<Promise<SpotifyToken> | null>(null);
+  const renewal = useRef<Promise<string> | null>(null);
+  const getAccessToken = useCallback(
+    async (rejected?: string): Promise<string> => {
+      const read = (): SpotifyToken | null =>
+        JSON.parse(localStorage.getItem(SPOTIFY_TOKEN_KEY) || 'null');
+      const usable = (value: SpotifyToken) =>
+        isSpotifyTokenValid(value) && value.accessToken !== rejected;
+      const current = read();
+      if (!current) throw new Error('Conecte sua conta Spotify.');
+      if (usable(current)) return current.accessToken;
+      const renew = async () => {
+        const stored = read();
+        if (!stored) throw new Error('Conecte sua conta Spotify.');
+        if (usable(stored)) return stored.accessToken;
+        let fresh: SpotifyToken;
+        try {
+          fresh = await refreshSpotifyToken(stored);
+        } catch (failure) {
+          if (
+            failure &&
+            typeof failure === 'object' &&
+            'revoked' in failure &&
+            failure.revoked &&
+            read()?.refreshToken === stored.refreshToken
+          ) {
+            localStorage.removeItem(SPOTIFY_TOKEN_KEY);
+            setToken(null);
+            setError(
+              'A autorização do Spotify expirou. Conecte sua conta novamente.',
+            );
+          }
+          throw failure;
+        }
+        const latest = read();
+        if (!latest) throw new Error('Sessão encerrada.');
+        if (latest.refreshToken !== stored.refreshToken)
+          return latest.accessToken;
+        localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(fresh));
+        setToken(fresh);
+        return fresh.accessToken;
+      };
+      const synchronizedRenew = async (): Promise<string> =>
+        navigator.locks
+          ? await navigator.locks.request('vorax.spotify.renew', renew)
+          : await renew();
+      renewal.current ??= synchronizedRenew().finally(() => {
+        renewal.current = null;
+      });
+      return renewal.current;
+    },
+    [],
+  );
 
   useEffect(() => {
     let active = true;
@@ -123,12 +174,9 @@ export function useSpotifyAuth() {
           if (active) setNeedsAuthorization(true);
           return;
         }
-        const next = isSpotifyTokenValid(stored)
-          ? stored
-          : await (renewal.current ??= refreshSpotifyToken(stored));
-        if (!active) return;
-        localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(next));
-        if (active) setToken(next);
+        if (!stored.accessToken || !stored.refreshToken)
+          throw new Error('Sessão inválida.');
+        if (active) setToken(stored);
       } catch {
         localStorage.removeItem(SPOTIFY_TOKEN_KEY);
       } finally {
@@ -144,29 +192,39 @@ export function useSpotifyAuth() {
   useEffect(() => {
     if (!token) return;
     let active = true;
-    const timer = window.setTimeout(
-      async () => {
-        try {
-          const fresh = await refreshSpotifyToken(token);
-          if (!active) return;
-          localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(fresh));
-          setToken(fresh);
-        } catch {
-          if (!active) return;
-          localStorage.removeItem(SPOTIFY_TOKEN_KEY);
-          setToken(null);
-          setError(
-            'Não foi possível renovar a sessão. Conecte o Spotify novamente.',
+    let timer: number;
+    const refresh = async () => {
+      window.clearTimeout(timer);
+      try {
+        await getAccessToken();
+      } catch {
+        // Keep the refresh token during connectivity failures and retry after wake-up.
+      }
+      if (active) {
+        const saved = localStorage.getItem(SPOTIFY_TOKEN_KEY);
+        if (saved)
+          timer = window.setTimeout(
+            refresh,
+            Math.max(30_000, JSON.parse(saved).expiresAt - Date.now() - 60_000),
           );
-        }
-      },
+      }
+    };
+    timer = window.setTimeout(
+      refresh,
       Math.max(0, token.expiresAt - Date.now() - 60_000),
     );
+    const wake = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    window.addEventListener('online', wake);
+    document.addEventListener('visibilitychange', wake);
     return () => {
       active = false;
       window.clearTimeout(timer);
+      window.removeEventListener('online', wake);
+      document.removeEventListener('visibilitychange', wake);
     };
-  }, [token]);
+  }, [token, getAccessToken]);
 
   const login = useCallback(async (returnRoute?: unknown) => {
     setError('');
@@ -204,17 +262,6 @@ export function useSpotifyAuth() {
     setError('');
   }, []);
 
-  const invalidateSession = useCallback(
-    (message = 'Sua sessão do Spotify expirou. Conecte novamente.') => {
-      localStorage.removeItem(SPOTIFY_TOKEN_KEY);
-      localStorage.removeItem(SPOTIFY_SCOPE_VERSION_KEY);
-      setToken(null);
-      setNeedsAuthorization(false);
-      setError(message);
-    },
-    [],
-  );
-
   return {
     token,
     authReady,
@@ -223,6 +270,6 @@ export function useSpotifyAuth() {
     pendingRoute,
     login,
     logout,
-    invalidateSession,
+    getAccessToken,
   };
 }

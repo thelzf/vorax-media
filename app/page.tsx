@@ -40,15 +40,17 @@ const apps = [
   ['VLC', '▲', '#f80'],
   ...['YouTube Music', 'Globoplay', 'Amazon Music', 'TuneIn Rádio', 'Arquivos', 'Fotos'].map(name => [name]),
 ];
-function useCockpitScale() {
+function useCockpitScale(spotifyScreen: boolean) {
   const [scale, setScale] = useState(1);
   useEffect(() => {
     const resize = () =>
-      setScale(fitScale(window.innerWidth, window.innerHeight));
+      setScale(spotifyScreen
+        ? Math.min(window.innerWidth / 1760, window.innerHeight / 896)
+        : fitScale(window.innerWidth, window.innerHeight));
     resize();
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
-  }, []);
+  }, [spotifyScreen]);
   return scale;
 }
 function Row({ icon: Icon, label, sub, right, onClick }: any) {
@@ -135,15 +137,11 @@ function Apps({ list = apps, onOpen }: any) {
 }
 
 export default function Page() {
-  const scale = useCockpitScale();
   const spotifyAuth = useSpotifyAuth();
-  const spotify = useSpotifyPlayer(spotifyAuth.token, {
-    onUnauthorized: spotifyAuth.invalidateSession,
-  });
-  const spotifyCatalog = useSpotifyCatalog(spotifyAuth.token, {
-    onUnauthorized: spotifyAuth.invalidateSession,
-  });
+  const spotify = useSpotifyPlayer(spotifyAuth.token, spotifyAuth.getAccessToken);
+  const spotifyCatalog = useSpotifyCatalog(spotifyAuth.token, spotifyAuth.getAccessToken);
   const [state, dispatch] = useReducer(voraxReducer, initialState);
+  const scale = useCockpitScale(state.page === 'spotify');
   const [number, setNumber] = useState('(17) 99999-1234');
   const [toast, setToast] = useState('');
   useEffect(() => {

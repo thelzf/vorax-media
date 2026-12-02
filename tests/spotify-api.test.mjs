@@ -83,3 +83,29 @@ test('latest-request guard prevents stale search results from publishing', () =>
   assert.equal(guard.isCurrent(first), false);
   assert.equal(guard.isCurrent(second), true);
 });
+
+test('retries once with renewed credentials after an unauthorized response', async () => {
+  const rejected = [];
+  const sent = [];
+  const result = await spotifyApiRequest({
+    path: '/me',
+    getAccessToken: async previous => { rejected.push(previous); return previous ? 'renewed' : 'original'; },
+    fetchImpl: async (_, init) => {
+      sent.push(init.headers.get('Authorization'));
+      return sent.length === 1 ? new Response(null, { status: 401 }) : Response.json({ ok: true });
+    },
+  });
+  assert.deepEqual(rejected, [undefined, 'original']);
+  assert.deepEqual(sent, ['Bearer original', 'Bearer renewed']);
+  assert.deepEqual(result, { ok: true });
+});
+
+test('a repeated 401 stops after one retry without requesting account authorization', async () => {
+  let attempts = 0;
+  await assert.rejects(spotifyApiRequest({
+    path: '/me',
+    getAccessToken: async () => 'test',
+    fetchImpl: async () => { attempts++; return new Response(null, { status: 401 }); },
+  }), /após renovar/);
+  assert.equal(attempts, 2);
+});

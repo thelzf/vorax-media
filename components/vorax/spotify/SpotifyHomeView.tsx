@@ -1,7 +1,8 @@
-import { Heart, History, ListMusic, Music2 } from 'lucide-react';
+import { Heart, Clock3, ListMusic, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import type { useSpotifyCatalog } from '../useSpotifyCatalog';
 import type { useSpotifyPlayer } from '../useSpotifyPlayer';
+import { PlaylistArtwork } from './PlaylistArtwork';
 import { SpotifyArtwork } from './SpotifyArtwork';
 import { SpotifyStatusPanel } from './SpotifyStatusPanel';
 
@@ -12,7 +13,7 @@ type Track = {
   name: string;
   subtitle: string;
 };
-type Playlist = { id: string; name: string; total: number };
+type Playlist = { image: string; id: string; name: string; total: number };
 export function SpotifyHomeView({
   catalog,
   player,
@@ -45,12 +46,12 @@ export function SpotifyHomeView({
       <section>
         <header>
           <h2>
-            <History />
+            <Clock3 />
             Tocados recentemente
           </h2>
           {recent.length > 8 && (
             <button onClick={() => expand(!expanded)}>
-              {expanded ? 'Ver menos' : 'Ver tudo　›'}
+              {expanded ? 'Ver menos' : 'Ver tudo'} <ChevronRight />
             </button>
           )}
         </header>
@@ -80,7 +81,7 @@ export function SpotifyHomeView({
               dispatch({ type: 'spotifySelectTab', tab: 'playlists' })
             }
           >
-            Ver todas　›
+            Ver todas <ChevronRight />
           </button>
         </header>
         <div className="catalogCards catalogPlaylistCards">
@@ -89,6 +90,7 @@ export function SpotifyHomeView({
           >
             <Heart />
             <b>Músicas Curtidas</b>
+            {home.likedTotal != null && <small>{Number(home.likedTotal).toLocaleString('pt-BR')} músicas</small>}
           </button>
           {home.playlists.slice(0, 7).map((p: Playlist) => (
             <button
@@ -100,7 +102,7 @@ export function SpotifyHomeView({
                 })
               }
             >
-              <Music2 />
+              <PlaylistArtwork src={p.image} name={p.name} />
               <b>{p.name}</b>
               <small>{p.total} músicas</small>
             </button>

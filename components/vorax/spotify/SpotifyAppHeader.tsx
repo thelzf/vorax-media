@@ -11,7 +11,7 @@ import {
 
 const tabs = [
   ['home', 'Início', Home],
-  ['search', 'Buscar', Search],
+  ['search', 'Pesquisar', Search],
   ['library', 'Sua Biblioteca', Library],
   ['playlists', 'Playlists', ListMusic],
   ['podcasts', 'Podcasts', Podcast],
@@ -51,6 +51,7 @@ export function SpotifyAppHeader({
         {tabs.map(([tab, label, Icon]) => (
           <button
             key={tab}
+            aria-current={activeTab === tab ? 'page' : undefined}
             className={activeTab === tab ? 'isActive' : ''}
             onClick={() => onSelectTab(tab)}
           >

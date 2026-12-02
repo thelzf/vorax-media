@@ -102,7 +102,6 @@ export function SpotifyAppScreen({
                 <AlertTriangle />
                 <span><b>Não foi possível concluir o comando.</b>{player.error}</span>
                 <button onClick={player.reconnect}>Reconectar player</button>
-                <button onClick={authorize}>Autorizar conta</button>
                 <button onClick={player.clearError} aria-label="Fechar aviso do Spotify"><X /></button>
               </div>
             )}

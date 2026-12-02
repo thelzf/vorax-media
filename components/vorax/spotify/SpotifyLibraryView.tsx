@@ -70,7 +70,7 @@ export function SpotifyLibraryView({
         ) : (
           <div className="spotifyAppLibraryGrid">
             {catalog.library.items.map((item: any) => (
-              <SpotifyMediaCard key={item.id} item={item} onOpen={() => open(item)} />
+              <SpotifyMediaCard playlist={kind === 'playlists'} key={item.id} item={item} onOpen={() => open(item)} />
             ))}
           </div>
         )

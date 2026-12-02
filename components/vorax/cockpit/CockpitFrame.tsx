@@ -22,7 +22,7 @@ export function CockpitFrame({
   const style = { '--cockpit-scale': scale } as CSSProperties;
   return (
     <div className="cockpitStage">
-      <main className={frame.className} style={style}>
+      <main data-screen={activePage} className={frame.className} style={style}>
         <CockpitHeader spotify={activePage === 'spotify'} onHome={() => dispatch({ type: 'navigate', page: 'home' })} />
         <div className="cockpitNeonLine" aria-hidden="true"><i /><i /></div>
         <div className="cockpitBody">

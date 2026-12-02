@@ -73,7 +73,7 @@ export function SpotifySearchView({
               <h2>{title}</h2>
               <div className="spotifyAppResultGrid">
                 {catalog.search[group].items.slice(0, 5).map((item: any) => (
-                  <SpotifyMediaCard key={item.id} item={item} onOpen={() => open(kind, item.id)} />
+                  <SpotifyMediaCard playlist={group === 'playlists'} key={item.id} item={item} onOpen={() => open(kind, item.id)} />
                 ))}
               </div>
             </section>

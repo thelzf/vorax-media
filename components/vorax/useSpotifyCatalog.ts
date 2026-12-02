@@ -44,7 +44,7 @@ const readableError = (error: unknown): CatalogError => ({
 
 export function useSpotifyCatalog(
   token: SpotifyToken | null,
-  { onUnauthorized }: { onUnauthorized: (message?: string) => void },
+  getAccessToken: (rejected?: string) => Promise<string>,
 ) {
   const [profile, setProfile] = useState<any>(null);
   const [home, setHome] = useState<any>({
@@ -81,7 +81,6 @@ export function useSpotifyCatalog(
     error: null,
   });
   const homeLoadedRef = useRef(false);
-  const unauthorizedRef = useRef(false);
   const retryCommandRef = useRef<null | { name: string; args: unknown[] }>(null);
   const searchTimerRef = useRef<number | null>(null);
   const searchAbortRef = useRef<AbortController | null>(null);
@@ -91,26 +90,15 @@ export function useSpotifyCatalog(
   const request = useCallback(
     (path: string, signal?: AbortSignal) => {
       if (!token?.accessToken) throw new Error('Spotify não conectado.');
-      return spotifyApiRequest({ token: token.accessToken, path, signal });
+      return spotifyApiRequest({ getAccessToken, path, signal });
     },
-    [token],
+    [token, getAccessToken],
   );
 
-  const handleError = useCallback(
-    (error: unknown) => {
-      const value = readableError(error);
-      if (value.kind === 'reconnect' && !unauthorizedRef.current) {
-        unauthorizedRef.current = true;
-        onUnauthorized(value.message);
-      }
-      return value;
-    },
-    [onUnauthorized],
-  );
+  const handleError = readableError;
 
   useEffect(() => {
     homeLoadedRef.current = false;
-    unauthorizedRef.current = false;
     return () => {
       if (searchTimerRef.current !== null) {
         window.clearTimeout(searchTimerRef.current);
@@ -139,6 +127,7 @@ export function useSpotifyCatalog(
         setHome({
           playlists: snapshot.playlists,
           liked: snapshot.liked,
+          likedTotal: snapshot.likedTotal,
           recent: snapshot.recent,
           top: snapshot.top,
           loading: false,
